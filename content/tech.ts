@@ -5,8 +5,9 @@
  *  - `icon` is a Simple Icons slug (https://simpleicons.org, e.g. "python", "nextdotjs").
  *  - Leave `icon` out when there is no brand icon; the badge then shows the first
  *    letters of the name instead.
- * Every item here is backed by something public: a repo on GitHub, the homelab page,
- * or the intro on the home page. Delete anything that no longer fits.
+ * Most items are backed by something public: a repo on GitHub, the homelab page,
+ * or the intro on the home page. TypeScript and Docker were added at Nishad's request.
+ * Delete anything that no longer fits.
  */
 export type Tech = { name: string; icon?: string };
 export type TechGroup = { title: string; note?: string; items: Tech[] };
@@ -16,6 +17,7 @@ export const techGroups: TechGroup[] = [
     title: "Languages",
     items: [
       { name: "JavaScript", icon: "javascript" },
+      { name: "TypeScript", icon: "typescript" },
       { name: "Python", icon: "python" },
       { name: "Hack" },
       { name: "C++", icon: "cplusplus" },
@@ -57,6 +59,7 @@ export const techGroups: TechGroup[] = [
       { name: "NumPy", icon: "numpy" },
       { name: "NLTK" },
       { name: "ImageMagick" },
+      { name: "Docker", icon: "docker" },
       { name: "Git", icon: "git" },
       { name: "GitHub", icon: "github" },
       { name: "npm", icon: "npm" },

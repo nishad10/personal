@@ -29,7 +29,7 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
         <Link className="more post-back" href="/blog">← All posts</Link>
         <h1>{post.title}</h1>
         <div className="meta">
-          <time dateTime={post.date}>{formatDate(post.date)}</time><span className="dot" /><span>{post.readingMinutes} min read</span>
+          <time dateTime={post.date}>Posted {formatDate(post.date)}</time><span className="dot" /><span>{post.readingMinutes} min read</span>
           {post.tags.map((t) => (<span className="chip" key={t}>{t}</span>))}
         </div>
         {post.originalUrl ? (

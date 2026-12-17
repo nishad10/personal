@@ -20,7 +20,7 @@ export default function BlogPage() {
           <Reveal key={p.slug} delay={i * 80}>
             <Link href={`/blog/${p.slug}`} className="card lift post-item">
               <div className="meta">
-                <time dateTime={p.date}>{formatDate(p.date)}</time><span className="dot" /><span>{p.readingMinutes} min read</span>
+                <time dateTime={p.date}>Posted {formatDate(p.date)}</time><span className="dot" /><span>{p.readingMinutes} min read</span>
                 {p.tags.map((t) => (<span className="chip" key={t}>{t}</span>))}
               </div>
               <h2>{p.title}</h2>
