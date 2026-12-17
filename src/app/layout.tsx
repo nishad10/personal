@@ -1,0 +1,35 @@
+import type { Metadata, Viewport } from "next";
+import { GeistSans } from "geist/font/sans";
+import { GeistMono } from "geist/font/mono";
+import Nav from "@/components/Nav";
+import Footer from "@/components/Footer";
+import { site } from "@content/site";
+import "./globals.css";
+
+export const metadata: Metadata = {
+  title: { default: `${site.name} · ${site.role}`, template: `%s · ${site.name}` },
+  description: site.description,
+  openGraph: { title: site.name, description: site.description, type: "website" },
+};
+
+export const viewport: Viewport = { themeColor: "#07090d", colorScheme: "dark" };
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="en" className={`${GeistSans.variable} ${GeistMono.variable}`} suppressHydrationWarning>
+      <body>
+        {/* Marks JS as available so reveal animations only hide content when they can also show it. */}
+        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
+        <a className="skip" href="#main">Skip to content</a>
+        <div className="backdrop" aria-hidden="true">
+          <div className="grid" />
+          <div className="orb a" />
+          <div className="orb b" />
+        </div>
+        <Nav handle={site.handle} />
+        <main id="main">{children}</main>
+        <Footer />
+      </body>
+    </html>
+  );
+}
