@@ -37,6 +37,9 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
             Originally published on DEV <ArrowUpRight />
           </a>
         ) : null}
+        {post.edited ? (
+          <p className="post-edited"><strong>Edited {post.edited}.</strong> {post.editNote ?? "Tidied up for grammar and clarity."}</p>
+        ) : null}
         {post.cover ? (
           <div className="post-cover">
             {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -49,7 +52,7 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
             <span className="k">The project behind this post</span>
             <h3>{project.name}</h3>
             <p>{project.summary}</p>
-            <Link className="btn" href={`/projects#${project.slug}`}>See the project <ArrowRight /></Link>
+            <Link className="btn" href={`/projects/${project.slug}`}>See the project <ArrowRight /></Link>
           </aside>
         ) : null}
       </article>

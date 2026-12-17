@@ -3,10 +3,12 @@ import Reveal from "@/components/Reveal";
 import { ArrowUpRight, LinkedInIcon } from "@/components/Icons";
 import { education, languages, work } from "@content/experience";
 import { socials } from "@content/site";
+import { techGroups } from "@content/tech";
+import TechBadges from "@/components/TechBadges";
 
 export const metadata: Metadata = {
   title: "Experience",
-  description: "Work history and education of Nishad Aherrao.",
+  description: "Work history, technologies and education of Nishad Aherrao.",
 };
 
 export default function ExperiencePage() {
@@ -56,6 +58,16 @@ export default function ExperiencePage() {
 
       <section className="section">
         <Reveal>
+          <div className="section-head"><div><span className="eyebrow">Toolbox</span><h2>Technologies I work with</h2></div></div>
+        </Reveal>
+        <Reveal>
+          <p className="lead" style={{ marginBottom: 22 }}>Languages, frameworks and tools I&apos;ve used, at work and in my own projects and homelab.</p>
+        </Reveal>
+        <Reveal><TechBadges groups={techGroups} /></Reveal>
+      </section>
+
+      <section className="section">
+        <Reveal>
           <div className="section-head"><div><span className="eyebrow">Education</span><h2>Education and languages</h2></div></div>
         </Reveal>
         <div className="grid-2">
@@ -74,7 +86,7 @@ export default function ExperiencePage() {
           <Reveal delay={80}>
             <div className="card" style={{ height: "100%" }}>
               <div className="card-body" style={{ display: "grid", gap: 14 }}>
-                <h3 style={{ fontSize: "1.05rem" }}>Languages</h3>
+                <h3 style={{ fontSize: "1.05rem" }}>Spoken languages</h3>
                 <div className="chips">{languages.map((l) => (<span className="chip" key={l} style={{ fontSize: "0.85rem", padding: "6px 12px" }}>{l}</span>))}</div>
               </div>
             </div>

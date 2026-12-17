@@ -1,12 +1,13 @@
 import Link from "next/link";
 import type { Project } from "@content/projects";
-import { ArrowRight, ArrowUpRight, GitHubIcon } from "./Icons";
+import { ArrowRight, ArrowUpRight } from "./Icons";
 import ProjectArt from "./ProjectArt";
 
-export default function ProjectCard({ project, full = false }: { project: Project; full?: boolean }) {
+/** The compact card used on the home page. The full write-up lives at /projects/<slug>. */
+export default function ProjectCard({ project }: { project: Project }) {
   const p = project;
   return (
-    <article className="card lift project" id={p.slug}>
+    <article className="card lift project">
       <div className="project-art">
         {p.status ? (
           <div className="status"><span className="chip accent">{p.status}</span></div>
@@ -20,17 +21,10 @@ export default function ProjectCard({ project, full = false }: { project: Projec
       </div>
       <div className="card-body">
         <div className="project-top">
-          {full ? <h2>{p.name}</h2> : <h3>{p.name}</h3>}
+          <h3>{p.name}</h3>
           <span className="year">{p.year}</span>
         </div>
         <p>{p.summary}</p>
-        {full ? (
-          <div className="details">
-            {p.details.map((d) => (
-              <p key={d}>{d}</p>
-            ))}
-          </div>
-        ) : null}
         <div className="chips">
           {p.tags.map((t) => (
             <span className="chip" key={t}>{t}</span>
@@ -42,21 +36,9 @@ export default function ProjectCard({ project, full = false }: { project: Projec
               {p.live.label} <ArrowUpRight />
             </a>
           ) : null}
-          {p.repos?.map((r) => (
-            <a className="tlink" key={r.url} href={r.url} target="_blank" rel="noopener noreferrer">
-              <GitHubIcon /> {r.label}
-            </a>
-          ))}
-          {p.post ? (
-            <Link className="tlink" href={`/blog/${p.post}`}>
-              Read the write-up <ArrowRight />
-            </Link>
-          ) : null}
-          {!full ? (
-            <Link className="tlink" href={`/projects#${p.slug}`} aria-label={`More about ${p.name}`}>
-              Details <ArrowRight />
-            </Link>
-          ) : null}
+          <Link className="tlink" href={`/projects/${p.slug}`} aria-label={`Read more about ${p.name}`}>
+            Read more <ArrowRight />
+          </Link>
         </div>
       </div>
     </article>

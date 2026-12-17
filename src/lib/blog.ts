@@ -12,6 +12,9 @@ export type PostMeta = {
   date: string;
   summary: string;
   originalUrl?: string;
+  /** e.g. "Dec 2026". Shows an "Edited" note under the title. */
+  edited?: string;
+  editNote?: string;
   cover?: string;
   coverAlt?: string;
   project?: string;
@@ -54,6 +57,8 @@ function load(file: string): Post {
     date: String(data.date ?? ""),
     summary: String(data.summary ?? ""),
     originalUrl: data.originalUrl,
+    edited: data.edited ? String(data.edited) : undefined,
+    editNote: data.editNote ? String(data.editNote) : undefined,
     cover,
     coverAlt: data.coverAlt,
     project: data.project,

@@ -22,7 +22,7 @@ export default function Reveal({ children, delay = 0, className = "" }: { childr
           }
         }
       },
-      { rootMargin: "0px 0px -8% 0px", threshold: 0.05 },
+      { threshold: 0.01 },
     );
     io.observe(el);
     return () => io.disconnect();

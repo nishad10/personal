@@ -3,6 +3,8 @@ import { GeistSans } from "geist/font/sans";
 import { GeistMono } from "geist/font/mono";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
+import Starfield from "@/components/Starfield";
+import { Analytics } from "@vercel/analytics/next";
 import { site } from "@content/site";
 import "./globals.css";
 
@@ -22,13 +24,15 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
         <a className="skip" href="#main">Skip to content</a>
         <div className="backdrop" aria-hidden="true">
-          <div className="grid" />
+          <Starfield />
           <div className="orb a" />
           <div className="orb b" />
         </div>
         <Nav handle={site.handle} />
         <main id="main">{children}</main>
         <Footer />
+        {/* Vercel Web Analytics: cookieless page-view counts, shown per page in the Vercel dashboard. */}
+        <Analytics />
       </body>
     </html>
   );

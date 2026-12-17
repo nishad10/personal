@@ -10,9 +10,6 @@ export const GitHubIcon = (p: P) => (
 export const LinkedInIcon = (p: P) => (
   <svg {...base} {...p}><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg>
 );
-export const DevIcon = (p: P) => (
-  <svg {...base} {...p}><path d="M7.42 10.05c-.18-.16-.46-.23-.84-.23H6v4.36h.58c.37 0 .66-.08.84-.23.2-.16.3-.42.3-.78v-2.34c0-.36-.1-.62-.3-.78ZM21 2H3a1 1 0 0 0-1 1v18a1 1 0 0 0 1 1h18a1 1 0 0 0 1-1V3a1 1 0 0 0-1-1ZM9.2 13.2c0 .84-.52 2.1-2.16 2.1H4.5V8.67h2.6c1.6 0 2.1 1.26 2.1 2.1v2.43Zm4.9-3.35h-2.4v1.73h1.47v1.18H11.7v1.72h2.4v1.19h-2.8a.8.8 0 0 1-.82-.78V9.47a.8.8 0 0 1 .78-.8h2.84v1.18Zm4.68 4.63c-.6 1.38-1.66 1.1-2.13 0l-1.73-5.8h1.46l1.33 4.56 1.33-4.56h1.46l-1.72 5.8Z"/></svg>
-);
 export const XIcon = (p: P) => (
   <svg {...base} {...p}><path d="M18.24 2.25h3.31l-7.23 8.26 8.5 11.24h-6.65l-5.21-6.82-5.97 6.82H1.68l7.73-8.84L1.25 2.25h6.83l4.71 6.23 5.45-6.23Zm-1.16 17.52h1.83L7.08 4.13H5.12l11.96 15.64Z"/></svg>
 );
@@ -26,6 +23,5 @@ export const Sparkle = (p: P) => (
 export function SocialIcon({ id, className }: { id: SocialId; className?: string }) {
   if (id === "github") return <GitHubIcon className={className} />;
   if (id === "linkedin") return <LinkedInIcon className={className} />;
-  if (id === "dev") return <DevIcon className={className} />;
   return <XIcon className={className} />;
 }

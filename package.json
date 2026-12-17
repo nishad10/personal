@@ -8,12 +8,14 @@
     "start": "next start"
   },
   "dependencies": {
+    "@vercel/analytics": "^2.0.1",
     "geist": "^1.10.0",
     "gray-matter": "4.0.3",
     "marked": "18.4.2",
     "next": "16.5.2",
     "react": "19.3.1",
-    "react-dom": "19.3.1"
+    "react-dom": "19.3.1",
+    "simple-icons": "^16.41.0"
   },
   "devDependencies": {
     "@types/node": "^24.0.0",

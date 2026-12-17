@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Reveal from "@/components/Reveal";
 import ProjectCard from "@/components/ProjectCard";
+import BlackHole from "@/components/BlackHole";
 import { ArrowRight, SocialIcon, Sparkle } from "@/components/Icons";
 import { activeSocials, site } from "@content/site";
 import { featuredProjects } from "@content/projects";
@@ -18,6 +19,7 @@ export default function Home() {
   return (
     <div className="wrap">
       <section className="hero">
+        <BlackHole />
         <div>
           <Reveal><span className="eyebrow">{site.role} at {site.company}</span></Reveal>
           <Reveal delay={60}><h1>Hi, I&apos;m <span className="grad-text">{site.shortName}</span>.</h1></Reveal>

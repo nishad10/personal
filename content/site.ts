@@ -29,7 +29,7 @@ export const site = {
   ],
 } as const;
 
-export type SocialId = "github" | "linkedin" | "dev" | "x";
+export type SocialId = "github" | "linkedin" | "x";
 
 export type Social = {
   id: SocialId;
@@ -56,14 +56,6 @@ export const socials: Social[] = [
     handle: "in/nishad10",
     url: "https://www.linkedin.com/in/nishad10",
     blurb: "Work history",
-    enabled: true,
-  },
-  {
-    id: "dev",
-    label: "DEV",
-    handle: "@nishad10",
-    url: "https://dev.to/nishad10",
-    blurb: "Where the blog started",
     enabled: true,
   },
   {
