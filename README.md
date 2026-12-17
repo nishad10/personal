@@ -68,7 +68,21 @@ The other two demos are labelled as what they are: the new-tab simulator tries R
 
 ### Page views
 
-The site uses [Vercel Web Analytics](https://vercel.com/docs/analytics) (the `<Analytics />` line in `src/app/layout.tsx`). It sets no cookies and is free on the Hobby plan up to 50,000 events a month. It has to be switched on once: in the Vercel dashboard open the project, go to **Analytics** and click **Enable**. After that, the Analytics tab lists views per page, so each blog post shows up as its own row (`/blog/<slug>`).
+Two things count page views, and neither sets a cookie.
+
+**Vercel Web Analytics** (the `<Analytics />` line in `src/app/layout.tsx`) shows views per page in the Vercel dashboard. It is free on the Hobby plan, but only keeps about a month of history.
+
+**The site's own visit log** keeps history for good. The code is in `src/lib/visits.ts`:
+
+- `src/components/VisitBeacon.tsx` sends one request per page view to `/api/visit`.
+- Each visit records the time, the page, the referring site's host name, the country (from Vercel), the device class (desktop, mobile or tablet) and a visitor hash that changes every day. It never stores IP addresses or full user agents. Bots are skipped, and so are browsers that send Do Not Track or Global Privacy Control.
+- Visits are buffered in the Vercel Runtime Cache and written to a private Vercel Blob store about once an hour (and by a daily cron job, see `vercel.json`): the raw lines go to `log/YYYY/MM/*.ndjson`, and daily totals go to `agg/YYYY-MM.json`. Nothing is ever deleted.
+- `/stats` is a private page showing totals per page and per post over time. It asks for a key, which is the `STATS_KEY` environment variable on Vercel. The key is not in this repository.
+- Blog posts show an "N views" count from the same log.
+
+It needs two things on Vercel: a Blob store connected to the project (this provides `BLOB_READ_WRITE_TOKEN`) and a `STATS_KEY` environment variable of at least 16 characters. Without the store, the site still works and simply does not keep visits.
+
+To try it locally: `VISIT_LOG_DIR=/tmp/visits STATS_KEY=<any 16+ characters> npm run start`.
 
 ### Images
 
@@ -81,6 +95,8 @@ Images live in `public/`. If `public/profile.jpg` or a blog image is missing, th
 - `gray-matter`: reads the front matter of blog posts
 - `marked`: turns Markdown into HTML
 - `@vercel/analytics`: page-view counts in the Vercel dashboard
+- `@vercel/blob`: the private store the site's own visit log is written to
+- `@vercel/functions`: the runtime cache that buffers visits between writes
 - `simple-icons`: brand icons for the technology badges (only the icons used end up in the page)
 
 Styling is plain CSS and the illustrations and diagrams are hand-written SVG, and the star background is a small canvas script, so there is no UI kit, CSS framework or animation library to keep up to date.

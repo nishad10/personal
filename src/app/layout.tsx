@@ -4,6 +4,7 @@ import { GeistMono } from "geist/font/mono";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import Starfield from "@/components/Starfield";
+import VisitBeacon from "@/components/VisitBeacon";
 import { Analytics } from "@vercel/analytics/next";
 import { site } from "@content/site";
 import "./globals.css";
@@ -33,6 +34,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Footer />
         {/* Vercel Web Analytics: cookieless page-view counts, shown per page in the Vercel dashboard. */}
         <Analytics />
+        {/* The site's own visit log (kept indefinitely): see src/lib/visits.ts. */}
+        <VisitBeacon />
       </body>
     </html>
   );

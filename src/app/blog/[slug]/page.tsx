@@ -1,3 +1,4 @@
+import ViewCount from "@/components/ViewCount";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -30,6 +31,7 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
         <h1>{post.title}</h1>
         <div className="meta">
           <time dateTime={post.date}>Posted {formatDate(post.date)}</time><span className="dot" /><span>{post.readingMinutes} min read</span>
+          <ViewCount path={`/blog/${post.slug}`} />
           {post.tags.map((t) => (<span className="chip" key={t}>{t}</span>))}
         </div>
         {post.originalUrl ? (

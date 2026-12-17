@@ -13,6 +13,7 @@ export default function Footer() {
             </a>
           ))}
         </div>
+        <p className="footer-note">This site counts page views without cookies and does not store IP addresses.</p>
       </div>
     </footer>
   );
