@@ -2,6 +2,8 @@
 
 My personal website: a short intro, projects, experience, homelab notes, a blog and a social card.
 
+**Live: [nishad10.vercel.app](https://nishad10.vercel.app)**
+
 Built with [Next.js](https://nextjs.org) (App Router) and TypeScript. Every page is static, so it deploys on Vercel's free tier with no configuration.
 
 ## Run it
