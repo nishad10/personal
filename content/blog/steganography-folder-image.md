@@ -24,7 +24,7 @@ The way I see it, steganography is about hiding data or a message inside somethi
 
 [Wikipedia: Steganography](https://en.wikipedia.org/wiki/Steganography)
 
-*Note added Dec 2026: strictly speaking, steganography means hiding data so that nobody suspects it is there, usually inside an ordinary-looking picture or file. The walkthrough below does something simpler: it stores a file's bytes as the pixels of an image. The result looks like coloured noise and anyone with the image can turn it back into the file, so it is an encoding, not real hiding.*
+*Note: strictly speaking, steganography means hiding data so that nobody suspects it is there, usually inside an ordinary-looking picture or file. The walkthrough below does something simpler: it stores a file's bytes as the pixels of an image. The result looks like coloured noise and anyone with the image can turn it back into the file, so it is an encoding, not real hiding.*
 
 ## youtube-dl
 
@@ -36,7 +36,7 @@ What's happening here? People decided to convert the repository (the folder that
 
 Having seen the end result with a real-life use case, I really wanted to try it out. In the same thread, someone shared a [shell script](https://github.com/rekcuFniarB/File2PNG) that converts files to images, so I [forked](https://github.com/nishad10/File2PNG) it and started playing around with it.
 
-*Note added Dec 2026: GitHub reinstated the youtube-dl repository on November 16, 2020, a little over two weeks after this post, and [wrote about why](https://github.blog/news-insights/policy-news-and-insights/standing-up-for-developers-youtube-dl-is-back/).*
+*Note: GitHub reinstated the youtube-dl repository on November 16, 2020, a little over two weeks after this post, and [wrote about why](https://github.blog/news-insights/policy-news-and-insights/standing-up-for-developers-youtube-dl-is-back/).*
 
 ## Converting a Folder to an Image
 
@@ -98,7 +98,7 @@ Our final tweaked command looks something like this:
 cat "${INFILE}" | convert -size ${WIDTH}x${HEIGHT} -depth $depthValue RGB:- "$OUTFILE"
 ```
 
-*Note added Dec 2026: a likely reason for the .tar.gz error is that ImageMagick treats a file name ending in .gz as a compressed image and tries to unzip it before reading it. Piping the file in hides the name, so the bytes are read as they are. This explanation has not been re-tested.*
+*Note: a likely reason for the .tar.gz error is that ImageMagick treats a file name ending in .gz as a compressed image and tries to unzip it before reading it. Piping the file in hides the name, so the bytes are read as they are. This explanation has not been re-tested.*
 
 Let's finish by accomplishing our objective: converting a folder to an image and then restoring it. I'll be converting the youtube-dl repo to a single image.
 
