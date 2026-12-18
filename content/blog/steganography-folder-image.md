@@ -8,8 +8,6 @@ tags: ["Steganography", "ImageMagick", "Shell"]
 imageFallbacks:
   "/blog/steganography-terminal-output.webp": "https://dev-to-uploads.s3.amazonaws.com/i/7f5qu0qfh7e4p8wuipyc.png"
   "/blog/steganography-youtube-dl-as-image-preview.webp": "https://dev-to-uploads.s3.amazonaws.com/i/3vipdj6nft67kz6ur163.png"
-edited: "Dec 2026"
-editNote: "Tidied up for grammar and clarity, and corrected a few technical details (image size order, bit depth, the pixel maths). Notes added in this edit are marked. The original text is on DEV."
 ---
 
 I spent the last two days reading and learning some cool things related to steganography. After the recent youtube-dl takedown, I saw a few tweets with images and videos that were actually the project's source code repository in image or video form, which piqued my interest. In this post, I will go over steganography in general and then walk you through how to convert a folder into a single image file that can be shared and later restored to the original folder.

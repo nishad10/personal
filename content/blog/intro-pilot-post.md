@@ -7,8 +7,6 @@ cover: "/blog/intro-cover.gif"
 coverFallback: "https://dev-to-uploads.s3.amazonaws.com/i/ekqp826hrhc65qzywedd.gif"
 coverAlt: "Banner reading: Hello, I am Nishad Aherrao, @nishad10"
 tags: ["Personal"]
-edited: "Dec 2026"
-editNote: "Tidied up for grammar and clarity, with one factual fix (Hindi is an official language of India, not its national language). The original text is on DEV."
 ---
 
 Hello everyone, I am Nishad Aherrao. This is my first ever blog post. I never had a blog before and never really felt like I needed one (I was wrong about that). So I want to quickly go over why I finally decided to start one, and give you a little introduction to myself. I also want to use this post to learn and explore the website and the tools it offers for writing. This is basically a pilot post.

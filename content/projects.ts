@@ -6,7 +6,6 @@
  *  - `summary`: the one or two sentences shown in the row.
  *  - `sections`: the write-up on the project's own page. Each section has a `title` and
  *    either `body` (paragraphs) or `list` (bullet points), or both.
- *  - `revamp`: what the December 2026 cleanup changed. Leave it out if nothing changed.
  *  - `demo`: which interactive block to show on the project's page. `kind: "real"` means
  *    the actual algorithm runs in the browser; `kind: "mock"` means an illustration, and
  *    the page labels it as a mock.
@@ -38,8 +37,6 @@ export type Project = {
   summary: string;
   /** The write-up shown on the project's own page. */
   sections: Section[];
-  /** What the December 2026 cleanup changed. */
-  revamp?: { intro?: string; items: string[]; note?: string };
   demo?: { id: DemoId; kind: "real" | "mock"; /** Badge text; defaults to "Live playground" or "Mock". */ label?: string; title: string; blurb: string };
   tags: string[];
   repos?: { label: string; url: string }[];
@@ -116,15 +113,6 @@ export const projects: Project[] = [
         ],
       },
     ],
-    revamp: {
-      intro: "The web version was rebuilt in December 2026:",
-      items: [
-        "Moved from Next.js 10, which no longer builds on current Node.js, to Next.js 16 and React 19.",
-        "The PNG is now written and read with the fast-png library, which gives the exact bytes back. Drawing to a canvas does not guarantee that.",
-        "Restoring a file now checks its SHA-256 against the one stored in the image and tells you whether it matches.",
-        "Added tests for the conversion code, and a README with worked examples.",
-      ],
-    },
     tags: ["Shell", "ImageMagick", "Next.js"],
     repos: [
       { label: "File2PNG", url: "https://github.com/nishad10/File2PNG" },
@@ -169,17 +157,6 @@ export const projects: Project[] = [
         ],
       },
     ],
-    revamp: {
-      intro: "The program does the same job as the 2020 version, with these changes:",
-      items: [
-        "Face library. The first version used the face_recognition library, which is built on dlib. It has had no release since 2020, needs a C++ compiler to install, and with current dlib and NumPy the camera loop crashed as soon as a face came into view. The program now uses the YuNet and SFace models that work with plain OpenCV.",
-        "Because the models are different, a match is now a cosine similarity of 0.363 or more, where it used to be a distance of 0.6 or less.",
-        "Email. Gmail no longer lets apps sign in with a normal password, so alerts now use an app password. The first email goes out as soon as an unknown face is seen, and a failed email no longer stops the program.",
-        "Adding a face. A new picture is used without restarting the program, and the picture you choose is copied, not moved.",
-        "A missing camera now gives a clear message where it used to crash.",
-        "Added tests that run without a camera or an email account.",
-      ],
-    },
     demo: {
       id: "face",
       kind: "mock",
@@ -224,14 +201,6 @@ export const projects: Project[] = [
         ],
       },
     ],
-    revamp: {
-      items: [
-        "Requests now use the browser's built-in fetch. This replaced axios 0.19, which was old and missing security fixes.",
-        "Styling is plain CSS. This replaced styled-components, which was only used for two small wrappers.",
-        "Removed antd, which was imported but never used, along with the TypeScript and Sass tooling left over from the template.",
-        "Added tests for the shared logic: the subreddit list, the random pick, the image filter and saving the checklist.",
-      ],
-    },
     demo: {
       id: "newtab",
       kind: "real",
@@ -276,19 +245,6 @@ export const projects: Project[] = [
         ],
       },
     ],
-    revamp: {
-      intro: "The program was fixed up without changing what it does:",
-      items: [
-        "Airports with a comma in their name or city, such as Deadhorse, Alaska, were read with the wrong coordinates. The file is now parsed properly.",
-        "The east to west size of the box used the longitude where it should have used the latitude.",
-        "A search at longitude 180 never finished, and typing something that was not a number looped forever. Both are handled now.",
-        "The top five could miss a closer airport that sat just outside the box. The search now keeps growing the box until that cannot happen.",
-        "Searches near the 180 degree line and the poles now look across the line.",
-        "Pi was written as 3.14, which put every distance off by about 0.05%.",
-        "The hand-written bubble sort was replaced with the standard library sort.",
-      ],
-      note: "The playground on this page runs the fixed version. These fixes have not been pushed to the GitHub repo yet, so the code there is still the 2019 version.",
-    },
     demo: {
       id: "airport",
       kind: "real",
@@ -327,15 +283,6 @@ export const projects: Project[] = [
         ],
       },
     ],
-    revamp: {
-      items: [
-        "A query with one word in the documents and one word not in them, like 'terror entropy', crashed. It now ignores the unknown word.",
-        "The old version only looked at the ten best documents for each query word and estimated the rest. When the estimate was not good enough it printed 'fetch more' and gave no answer. It now scores every document exactly, so there is always an answer.",
-        "It now considers every document that matches any word of the query. It used to look only at documents matching the first word.",
-        "Running it without the stopword list, or without arguments, now prints what to do.",
-        "Added an option to print the top N matches, and results are now the same on every machine.",
-      ],
-    },
     demo: {
       id: "search",
       kind: "real",

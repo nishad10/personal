@@ -39,9 +39,6 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
             Originally published on DEV <ArrowUpRight />
           </a>
         ) : null}
-        {post.edited ? (
-          <p className="post-edited"><strong>Edited {post.edited}.</strong> {post.editNote ?? "Tidied up for grammar and clarity."}</p>
-        ) : null}
         {post.cover ? (
           <div className="post-cover">
             {/* eslint-disable-next-line @next/next/no-img-element */}

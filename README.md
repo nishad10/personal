@@ -47,7 +47,7 @@ Write the post in Markdown here.
 
 Optional front matter: `originalUrl` (shows an "originally published" link), `cover` (image at the top), `project` (slug from `content/projects.ts`; links the post and the project to each other).
 
-If you edit an old post, add `edited: "Dec 2026"` (and optionally `editNote: "what changed"`) to show a note under the title. The unedited 2020 text of both posts is kept in `content/blog/original/`; files in that folder are not published.
+The original 2020 text of both posts is kept in `content/blog/original/`; files in that folder are not published.
 
 ### Playground data
 
@@ -103,4 +103,4 @@ Styling is plain CSS and the illustrations and diagrams are hand-written SVG, an
 
 ## History
 
-This replaces the 2021 Create React App version of this repo (React 17, MUI, react-router). The `portfolio` repo is meant to be folded in here as well; see `content/portfolio/README.md`.
+Earlier versions of this site lived in two repos: `personal` (2021, Create React App, React 17, MUI, react-router) and `portfolio` (2020 to 2021, React 17, Material UI). The content of both is folded in here; see `content/portfolio/README.md` for what came from each.

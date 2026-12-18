@@ -70,15 +70,6 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
               {s.body?.map((x) => (<p key={x}>{x}</p>))}
             </section>
           ))}
-          {p.revamp ? (
-            <section className="card revamp">
-              <span className="k">December 2026</span>
-              <h2>What the cleanup fixed</h2>
-              {p.revamp.intro ? <p>{p.revamp.intro}</p> : null}
-              <ul>{p.revamp.items.map((x) => (<li key={x}>{x}</li>))}</ul>
-              {p.revamp.note ? <p className="note">{p.revamp.note}</p> : null}
-            </section>
-          ) : null}
         </div>
 
         <nav className="pd-next" aria-label="More projects">
