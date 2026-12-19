@@ -10,9 +10,31 @@ import { site } from "@content/site";
 import "./globals.css";
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://nishad10.vercel.app"),
   title: { default: `${site.name} · ${site.role}`, template: `%s · ${site.name}` },
   description: site.description,
-  openGraph: { title: site.name, description: site.description, type: "website" },
+  openGraph: {
+    title: site.name,
+    description: site.description,
+    type: "website",
+    url: "/",
+    siteName: site.name,
+    images: [
+      {
+        url: "/og.jpg",
+        width: 1200,
+        height: 630,
+        type: "image/jpeg",
+        alt: `${site.name} — ${site.tagline}`,
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: site.name,
+    description: site.description,
+    images: ["/og.jpg"],
+  },
 };
 
 export const viewport: Viewport = { themeColor: "#07090d", colorScheme: "dark" };
