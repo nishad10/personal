@@ -64,7 +64,7 @@ To rebuild both from fresh checkouts of the two repos:
 node scripts/build-data.mts path/to/closestAirport path/to/searchEngine
 ```
 
-`scripts/verify-airports.mts` and `scripts/verify-search.mts` are the checks that were used to compare the ports with the original programs.
+`scripts/verify-airports.mts` and `scripts/verify-search.mts` are the checks that were used to compare the ports with the original programs. The prologParentAI demo runs the project's own Prolog in the browser (Tau Prolog), and `node scripts/verify-prolog.mts` checks its question order against a run of the original program.
 
 The other two demos are labelled as what they are: the new-tab simulator tries Reddit live and falls back to a mock, and the face recognition walkthrough is a mock with drawn faces.
 

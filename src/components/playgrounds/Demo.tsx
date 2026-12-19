@@ -3,6 +3,7 @@ import AirportPlayground from "./AirportPlayground";
 import SearchPlayground from "./SearchPlayground";
 import NewTabSimulator from "./NewTabSimulator";
 import FaceMock from "./FaceMock";
+import PrologPlayground from "./PrologPlayground";
 
 export default function Demo({ demo }: { demo: NonNullable<Project["demo"]> }) {
   return (
@@ -16,6 +17,7 @@ export default function Demo({ demo }: { demo: NonNullable<Project["demo"]> }) {
       {demo.id === "search" ? <SearchPlayground /> : null}
       {demo.id === "newtab" ? <NewTabSimulator /> : null}
       {demo.id === "face" ? <FaceMock /> : null}
+      {demo.id === "prolog" ? <PrologPlayground /> : null}
       <noscript><p className="pg-note">This part of the page needs JavaScript.</p></noscript>
     </section>
   );

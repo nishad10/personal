@@ -25,7 +25,7 @@ export type ProjectArt =
   | "shield"
   | "cipher";
 
-export type DemoId = "airport" | "search" | "newtab" | "face";
+export type DemoId = "airport" | "search" | "newtab" | "face" | "prolog";
 
 export type Section = { title: string; body?: string[]; list?: string[] };
 
@@ -323,6 +323,13 @@ export const projects: Project[] = [
         ],
       },
     ],
+    demo: {
+      id: "prolog",
+      kind: "real",
+      title: "Talk to the parent bot",
+      blurb:
+        "This is the project's own logic running in your browser: the knowledge base from logic.pl loads into Tau Prolog, and the same ask, related and followup rules choose every question. Answer with the buttons and the bot keeps track of what you said, the way the Python program did with its dialog boxes.",
+    },
     tags: ["Prolog", "Python", "pyswip", "Chatbot"],
     repos: [
       { label: "prologParentAI", url: "https://github.com/nishad10/prologParentAI" },

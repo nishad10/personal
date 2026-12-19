@@ -17,7 +17,8 @@
     "next": "16.5.2",
     "react": "19.3.1",
     "react-dom": "19.3.1",
-    "simple-icons": "^16.41.0"
+    "simple-icons": "^16.41.0",
+    "tau-prolog": "^0.3.4"
   },
   "devDependencies": {
     "@types/node": "^24.0.0",
