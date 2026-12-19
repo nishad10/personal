@@ -294,6 +294,41 @@ export const projects: Project[] = [
     repos: [{ label: "searchEngine", url: "https://github.com/nishad10/searchEngine" }],
   },
   {
+    slug: "prolog-parent-ai",
+    name: "prologParentAI",
+    art: "chat",
+    year: "2019",
+    summary:
+      "A chatbot that talks like a parent when a child gets home from school, asking about the day and following up on the answers.",
+    sections: [
+      {
+        title: "What it does",
+        body: [
+          "The bot holds a short after-school conversation. It asks yes or no questions about the child's day: what they played, what they ate, what they saw. A yes earns a follow-up question about that activity; a no moves the chat on to something else.",
+          "The knowledge base is written in Prolog. A Python program runs the conversation on screen and asks Prolog what to say next.",
+        ],
+      },
+      {
+        title: "How it works",
+        list: [
+          "The Prolog file lists activities in five groups: play, eat, do, see and argue. Each group has its own follow-up: find_it_fun for play, eat_it_all for eat, find_it_helpful for do, find_it_beautiful for see and get_punishment for argue.",
+          "Some activities sit in more than one group. Build is something a child can both do and play, and draw turns up under do and see.",
+          "Three rules pick the questions. related(X, Y) holds when X and Y share a group, so the next question can stay on a topic the child liked. followup(X, Y) gives the follow-up that belongs to X's group. random(X) matches any activity in the file.",
+          "The ask rules try them in order: first a question related to the last liked activity that has not been asked yet, then an unrelated one, then any unasked one. The chat ends when no rule finds anything left to ask.",
+          "Python talks to Prolog through pyswip and shows each question in a dialog box from easygui. It remembers the answers by adding facts to the running program: like and dislike record how each activity went, and history records what has been asked, so nothing comes up twice even when an activity belongs to two groups.",
+          "A liked activity in a group keeps the chat in that group. A disliked one sends it off to a different group, on the idea that a child who did not enjoy one playground game probably did not enjoy the rest either, and it comes back to that group later.",
+        ],
+        body: [
+          "The chat opens on playground with a 'Welcome back!' greeting. After that, each question starts with a reaction picked at random from a positive or negative list, matching how the last answer went.",
+        ],
+      },
+    ],
+    tags: ["Prolog", "Python", "pyswip", "Chatbot"],
+    repos: [
+      { label: "prologParentAI", url: "https://github.com/nishad10/prologParentAI" },
+    ],
+  },
+  {
     slug: "superchat",
     name: "Superchat",
     art: "chat",
@@ -383,11 +418,6 @@ export const moreRepos: { name: string; url: string; note: string }[] = [
     name: "telegramBot",
     url: "https://github.com/nishad10/telegramBot",
     note: "Telegram bot for the Radium Core cryptocurrency channel",
-  },
-  {
-    name: "prologParentAI",
-    url: "https://github.com/nishad10/prologParentAI",
-    note: "A chatbot that talks like a parent asking about your day at school",
   },
   {
     name: "OOPIcecreamSellSoftware",
