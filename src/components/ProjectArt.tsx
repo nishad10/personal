@@ -209,6 +209,20 @@ function CipherArt() {
   );
 }
 
+function BasketArt() {
+  return (
+    <>
+      <circle cx="148" cy="88" r="25" fill="rgba(251,113,133,0.20)" stroke="#fb7185" strokeWidth="1.5" />
+      <path d="M148 63c2-8 8-12 14-13" fill="none" stroke={T} strokeWidth="2.5" strokeLinecap="round" />
+      <circle cx="202" cy="84" r="27" fill="rgba(251,191,119,0.18)" stroke="#fbbf77" strokeWidth="1.5" />
+      <path d="M202 57c4-6 10-8 15-8" fill="none" stroke={T} strokeWidth="2.5" strokeLinecap="round" />
+      <path d="M244 92c12-14 32-16 42-6 8 8 4 21-6 29-11 9-28 7-36-2-6-7-5-14 0-21Z" fill="rgba(253,230,138,0.18)" stroke="#fde68a" strokeWidth="1.5" />
+      <path d="M102 116h196l-16 54a10 10 0 0 1-10 7H128a10 10 0 0 1-10-7Z" fill={SOFT} stroke={DIM} />
+      <path d="M110 138h180M117 156h166" stroke={DIM} strokeWidth="2" />
+    </>
+  );
+}
+
 const arts: Record<Kind, () => React.ReactNode> = {
   map: MapArt,
   pixels: PixelsArt,
@@ -219,6 +233,7 @@ const arts: Record<Kind, () => React.ReactNode> = {
   chat: ChatArt,
   shield: ShieldArt,
   cipher: CipherArt,
+  basket: BasketArt,
 };
 
 export default function ProjectArt({ kind }: { kind: Kind }) {

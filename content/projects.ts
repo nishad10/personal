@@ -23,9 +23,10 @@ export type ProjectArt =
   | "search"
   | "chat"
   | "shield"
-  | "cipher";
+  | "cipher"
+  | "basket";
 
-export type DemoId = "airport" | "search" | "newtab" | "face" | "prolog";
+export type DemoId = "airport" | "search" | "newtab" | "face" | "prolog" | "fruitshop";
 
 export type Section = { title: string; body?: string[]; list?: string[] };
 
@@ -334,6 +335,42 @@ export const projects: Project[] = [
     repos: [
       { label: "prologParentAI", url: "https://github.com/nishad10/prologParentAI" },
     ],
+  },
+  {
+    slug: "fruit-sell",
+    name: "fruitSell",
+    art: "basket",
+    year: "2019",
+    summary:
+      "A fruit shop order page: pick how many apples, oranges and bananas, watch the total update as you type, and get a receipt for the order.",
+    sections: [
+      {
+        title: "What it does",
+        body: [
+          "A small fruit shop that runs on a PHP server. The order form takes a name, quantities for three fruits — apples at 69¢, oranges at 59¢ and bananas at 39¢ — and a payment method: Visa, Master Card or Discover.",
+          "Submitting the order shows a receipt page with the customer name, the quantity, rate and cost of each fruit, the payment method and the total.",
+        ],
+      },
+      {
+        title: "How it works",
+        list: [
+          "JavaScript validates the form as it is filled in. The name has to be non-empty and use only letters, numbers and spaces; each quantity has to be a number, and a bad one turns the total into NaN.",
+          "The total is recalculated on every change: apples × $0.69 + oranges × $0.59 + bananas × $0.39. The Submit button stays disabled until the name and all three quantities are valid.",
+          "On submit, a PHP script adds the ordered quantities to a running tally of fruit sold kept in a text file, then redirects to the receipt page with the order carried in the URL.",
+          "The receipt page renders the order as a table, working out each line's cost from its quantity and rate, and shows the payment method and the total the form calculated.",
+          "Bootstrap provides the styling, and the fruit icons on the form are SVG files.",
+        ],
+      },
+    ],
+    demo: {
+      id: "fruitshop",
+      kind: "real",
+      title: "Order some fruit",
+      blurb:
+        "The shop itself, running in your browser: the same fruits, prices and validation rules as the original form, the same live total, and the same receipt — with the PHP receipt step ported to JavaScript, so the whole order runs on this page and nothing is sent anywhere.",
+    },
+    tags: ["HTML", "JavaScript", "PHP", "Bootstrap"],
+    repos: [{ label: "fruitSell", url: "https://github.com/nishad10/fruitSell" }],
   },
   {
     slug: "superchat",

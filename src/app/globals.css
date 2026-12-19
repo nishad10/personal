@@ -488,7 +488,7 @@ dl { margin: 0; }
 .pg { display: grid; gap: 14px; min-width: 0; }
 .pg-form { display: grid; grid-template-columns: 1fr 1fr auto; gap: 12px; align-items: end; }
 .pg-form.one { grid-template-columns: 1fr auto; }
-.pg label > span { display: block; font-family: var(--font-geist-mono), monospace; font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--faint); margin-bottom: 6px; }
+.pg label > span, .pg .field-label { display: block; font-family: var(--font-geist-mono), monospace; font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--faint); margin-bottom: 6px; }
 .pg input:not([type="checkbox"]) { width: 100%; min-width: 0; height: 44px; padding: 0 14px; border-radius: 12px; border: 1px solid var(--line-strong); background: #07090d; color: var(--text); font: inherit; font-family: var(--font-geist-mono), monospace; font-size: 0.95rem; }
 .pg input:focus-visible { outline: 2px solid var(--teal); outline-offset: 1px; }
 .pg button { font-family: inherit; cursor: pointer; }
@@ -547,6 +547,19 @@ dl { margin: 0; }
 .se-hits .bar { height: 4px; border-radius: 4px; background: rgba(255, 255, 255, 0.06); margin-top: 8px; overflow: hidden; }
 .se-hits .bar i { display: block; height: 100%; border-radius: 4px; background: var(--grad); transition: width 0.5s var(--ease); }
 .pg code { font-family: var(--font-geist-mono), monospace; font-size: 0.88em; }
+
+.fruit-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.fruit-radios { display: flex; flex-wrap: wrap; gap: 8px 20px; }
+.fruit-radios label { display: inline-flex; align-items: center; gap: 7px; font-size: 0.95rem; cursor: pointer; }
+.pg .fruit-radios input[type="radio"] { width: 17px; height: 17px; padding: 0; border: 0; background: none; accent-color: var(--teal); flex: none; }
+.fruit-actions { display: flex; gap: 10px; flex-wrap: wrap; align-items: end; }
+.fruit-actions .fruit-total { flex: 1 1 220px; }
+.fruit-actions .btn { height: 44px; }
+.fruit-receipt { display: grid; gap: 12px; }
+.fruit-receipt h3 { font-size: 1.3rem; }
+.fruit-receipt .fruit-line { font-size: 1.02rem; }
+.fruit-receipt .fruit-total-line { text-align: right; font-weight: 600; font-size: 1.05rem; }
+@media (max-width: 560px) { .fruit-grid { grid-template-columns: 1fr; } }
 
 .nt-grid { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 16px; align-items: start; }
 .nt-popup { margin: 0; border: 1px solid var(--line-strong); border-radius: 14px; padding: 12px 14px 14px; display: grid; gap: 8px; background: #0b0f16; min-width: 0; }
