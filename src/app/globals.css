@@ -660,3 +660,49 @@ dl { margin: 0; }
 .st-n { color: var(--muted); font-variant-numeric: tabular-nums; }
 .st-link { font: inherit; color: var(--teal); background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
 @media (max-width: 760px) { .st-cards, .st-grid { grid-template-columns: 1fr; } }
+
+/* ---------- raidz1 animation (homelab deep dive) ---------- */
+.ra-fail, .ra-rebuilt, .ra-eq { opacity: 0; }
+.ra-cap { opacity: 0; }
+.ra-cap-1 { opacity: 1; }
+@media (prefers-reduced-motion: no-preference) {
+  .ra-block { animation-duration: 16s; animation-timing-function: linear; animation-iteration-count: infinite; transform-box: fill-box; transform-origin: center; }
+  .ra-write-1 { animation-name: raWrite1; }
+  .ra-write-2 { animation-name: raWrite2; }
+  .ra-write-3 { animation-name: raWrite3; }
+  .ra-parity-1 { animation-name: raParity1; }
+  .ra-parity-2 { animation-name: raParity2; }
+  .ra-parity-3 { animation-name: raParity3; }
+  .ra-d2.ra-write-1 { animation-name: raWrite1D2; }
+  .ra-d2.ra-write-2 { animation-name: raWrite2D2; }
+  .ra-d2.ra-write-3 { animation-name: raWrite3D2; }
+  .ra-d2.ra-parity-3 { animation-name: raParity3D2; }
+  .ra-glow-a { animation-name: raWrite1, raGlow; }
+  .ra-glow-p { animation-name: raParity1, raGlow; }
+  .ra-fail { animation: raFail 16s linear infinite; }
+  .ra-rebuilt { animation: raRebuilt 16s linear infinite; }
+  .ra-eq { animation: raEq 16s linear infinite; }
+  .ra-cap { animation-duration: 16s; animation-timing-function: linear; animation-iteration-count: infinite; }
+  .ra-cap-1 { animation-name: raCap1; }
+  .ra-cap-2 { animation-name: raCap2; }
+  .ra-cap-3 { animation-name: raCap3; }
+  .ra-cap-4 { animation-name: raCap4; }
+}
+@keyframes raWrite1 { 0% { opacity: 0; transform: translateY(-8px); } 5%, 93% { opacity: 1; transform: none; } 97%, 100% { opacity: 0; } }
+@keyframes raWrite2 { 0%, 9% { opacity: 0; transform: translateY(-8px); } 14%, 93% { opacity: 1; transform: none; } 97%, 100% { opacity: 0; } }
+@keyframes raWrite3 { 0%, 17% { opacity: 0; transform: translateY(-8px); } 22%, 93% { opacity: 1; transform: none; } 97%, 100% { opacity: 0; } }
+@keyframes raParity1 { 0%, 7% { opacity: 0; transform: scale(0.92); } 10% { opacity: 1; transform: scale(1.05); } 12%, 93% { opacity: 1; transform: none; } 97%, 100% { opacity: 0; } }
+@keyframes raParity2 { 0%, 15% { opacity: 0; transform: scale(0.92); } 18% { opacity: 1; transform: scale(1.05); } 20%, 93% { opacity: 1; transform: none; } 97%, 100% { opacity: 0; } }
+@keyframes raParity3 { 0%, 23% { opacity: 0; transform: scale(0.92); } 26% { opacity: 1; transform: scale(1.05); } 28%, 93% { opacity: 1; transform: none; } 97%, 100% { opacity: 0; } }
+@keyframes raWrite1D2 { 0% { opacity: 0; transform: translateY(-8px); } 5%, 48% { opacity: 1; transform: none; } 54%, 90% { opacity: 0.12; } 95%, 100% { opacity: 0; } }
+@keyframes raWrite2D2 { 0%, 9% { opacity: 0; transform: translateY(-8px); } 14%, 48% { opacity: 1; transform: none; } 54%, 90% { opacity: 0.12; } 95%, 100% { opacity: 0; } }
+@keyframes raWrite3D2 { 0%, 17% { opacity: 0; transform: translateY(-8px); } 22%, 48% { opacity: 1; transform: none; } 54%, 90% { opacity: 0.12; } 95%, 100% { opacity: 0; } }
+@keyframes raParity3D2 { 0%, 23% { opacity: 0; transform: scale(0.92); } 26% { opacity: 1; transform: scale(1.05); } 28%, 48% { opacity: 1; transform: none; } 54%, 90% { opacity: 0.12; } 95%, 100% { opacity: 0; } }
+@keyframes raGlow { 0%, 66% { filter: none; } 72%, 88% { filter: drop-shadow(0 0 7px rgba(94, 234, 212, 0.9)); } 94%, 100% { filter: none; } }
+@keyframes raFail { 0%, 50% { opacity: 0; } 55%, 90% { opacity: 1; } 95%, 100% { opacity: 0; } }
+@keyframes raRebuilt { 0%, 70% { opacity: 0; } 76%, 90% { opacity: 1; } 95%, 100% { opacity: 0; } }
+@keyframes raEq { 0%, 68% { opacity: 0; } 74%, 90% { opacity: 1; } 95%, 100% { opacity: 0; } }
+@keyframes raCap1 { 0% { opacity: 0; } 3%, 12% { opacity: 1; } 16%, 100% { opacity: 0; } }
+@keyframes raCap2 { 0%, 16% { opacity: 0; } 20%, 40% { opacity: 1; } 44%, 100% { opacity: 0; } }
+@keyframes raCap3 { 0%, 50% { opacity: 0; } 54%, 66% { opacity: 1; } 70%, 100% { opacity: 0; } }
+@keyframes raCap4 { 0%, 70% { opacity: 0; } 74%, 90% { opacity: 1; } 94%, 100% { opacity: 0; } }
