@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Reveal from "@/components/Reveal";
 import { AiDiagram, GuestDiagram, NetworkDiagram, StorageDiagram } from "@/components/Diagrams";
+import RaidAnim from "@/components/RaidAnim";
 import { hardware, homelabIntro, lessons, raidIntro, raidPoints, services, upkeep } from "@content/homelab";
 
 export const metadata: Metadata = {
@@ -73,6 +74,17 @@ export default function HomelabPage() {
         <Reveal>
           <div style={{ maxWidth: "72ch" }}>
             {raidIntro.map((p, i) => (<p key={i} style={i ? { marginTop: 12 } : undefined}>{p}</p>))}
+          </div>
+        </Reveal>
+        <Reveal>
+          <div className="card" style={{ marginTop: 26 }}>
+            <div className="card-body">
+              <div className="svc-top"><h3>Watch it work</h3><span className="chip accent">raidz1, animated</span></div>
+              <RaidAnim />
+              <p style={{ color: "var(--muted)", fontSize: "0.92rem", marginTop: 10 }}>
+                Simplified to three stripes and tiny 4-bit values, so you can check the maths yourself: ⊕ is XOR — the result has a 1 wherever the two bits differ — and 1010 ⊕ 0110 = 1100. Real ZFS stripes vary in width; the parity trick is exactly the same.
+              </p>
+            </div>
           </div>
         </Reveal>
         <Reveal>
