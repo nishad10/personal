@@ -102,7 +102,7 @@ export function GuestDiagram() {
     ["Paperless-ngx", "documents"],
     ["File share", "network folders"],
     ["Monitoring", "metrics and logs"],
-    ["AI agent", "assistant"],
+    ["Hermes", "assistant"],
     ["llama.cpp", "model server"],
   ];
   return (
@@ -170,10 +170,10 @@ export function StorageDiagram() {
 
 export function AiDiagram() {
   return (
-    <Svg h={330} label="Local AI flow: Home Assistant and an AI agent send requests to a llama.cpp server, which runs an open-weight model on the RTX 5060 Ti. Everything stays on the home server.">
+    <Svg h={330} label="Local AI flow: Home Assistant and Hermes send requests to a llama.cpp server, which runs an open-weight model on the RTX 5060 Ti. Everything stays on the home server.">
       <Zone x={20} y={20} w={720} h={290} label="Stays on the home server" tone="teal" />
       <Box x={44} y={70} w={170} h={64} title="Home Assistant" sub="assistant and automations" />
-      <Box x={44} y={196} w={170} h={64} title="AI agent" sub="chat with tools" />
+      <Box x={44} y={196} w={170} h={64} title="Hermes" sub="chat with tools" />
 
       <Box x={300} y={124} w={170} h={82} title="llama.cpp server" sub="OpenAI-style API" tone="teal" />
       <Arrow d="M214 102c40 0 40 46 80 50" label="prompt" lx={262} ly={98} />
