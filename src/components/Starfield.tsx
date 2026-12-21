@@ -8,7 +8,10 @@ import { useEffect, useRef } from "react";
  * Kept deliberately light: a few hundred dots, redrawn about 24 times a second,
  * stopped while the tab is hidden, and drawn once and left still when the visitor
  * has asked for reduced motion. Star positions come from a fixed seed, so the sky
- * looks the same on every visit.
+ * looks the same on every visit. The backing store is capped at 1.5x device pixels:
+ * at 2x the full-viewport repaint every frame costs more than the slightly softer
+ * dots are worth, and small height-only resizes (mobile URL bars) are ignored so
+ * scrolling never triggers a rebuild of the sky.
  */
 
 type Star = { x: number; y: number; r: number; a: number; depth: number; tw: number; phase: number; tint: number };
@@ -56,7 +59,7 @@ export default function Starfield() {
     let nextShoot = 9000;
 
     function resize() {
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
       w = window.innerWidth;
       h = window.innerHeight;
       canvas!.width = Math.round(w * dpr);
@@ -87,16 +90,24 @@ export default function Starfield() {
       const dim = w < 700 ? 0.7 : 1;
       ctx!.clearRect(0, 0, w, h);
 
-      for (const s of stars) {
-        // Nearer stars slide a little further as the page scrolls.
-        let y = (s.y - scroll * 0.06 * s.depth) % h;
-        if (y < 0) y += h;
-        const flicker = s.tw && !still ? 0.62 + 0.38 * Math.sin(now * 0.001 * s.tw + s.phase) : 1;
-        ctx!.fillStyle = `rgba(${TINTS[s.tint]},${(s.a * flicker * dim).toFixed(3)})`;
-        ctx!.beginPath();
-        ctx!.arc(s.x, y, s.r, 0, 6.2832);
-        ctx!.fill();
+      // Stars are drawn tint by tint so the fill style is set once per tint
+      // instead of once per star; globalAlpha carries each star's brightness,
+      // which multiplies out to the same rgba() the per-star string built.
+      for (let t = 0; t < TINTS.length; t++) {
+        ctx!.fillStyle = `rgb(${TINTS[t]})`;
+        for (const s of stars) {
+          if (s.tint !== t) continue;
+          // Nearer stars slide a little further as the page scrolls.
+          let y = (s.y - scroll * 0.06 * s.depth) % h;
+          if (y < 0) y += h;
+          const flicker = s.tw && !still ? 0.62 + 0.38 * Math.sin(now * 0.001 * s.tw + s.phase) : 1;
+          ctx!.globalAlpha = s.a * flicker * dim;
+          ctx!.beginPath();
+          ctx!.arc(s.x, y, s.r, 0, 6.2832);
+          ctx!.fill();
+        }
       }
+      ctx!.globalAlpha = 1;
 
       // Constellations: faint lines with slightly brighter stars at the joints.
       const small = w < 700;
@@ -165,14 +176,30 @@ export default function Starfield() {
       raf = requestAnimationFrame(frame);
     }
 
+    let lastW = window.innerWidth;
+    let lastH = window.innerHeight;
+    function onResize() {
+      // Mobile browsers fire resize as the URL bar shows and hides during
+      // scroll. Rebuilding the sky for a small height-only change stalls the
+      // scroll, and the canvas is CSS-sized to the viewport anyway, so only
+      // rebuild when the width changes or the height genuinely jumps
+      // (rotation, a resized window).
+      const wNow = window.innerWidth;
+      const hNow = window.innerHeight;
+      if (wNow === lastW && Math.abs(hNow - lastH) < 200) return;
+      lastW = wNow;
+      lastH = hNow;
+      resize();
+    }
+
     resize();
     start();
-    window.addEventListener("resize", resize);
+    window.addEventListener("resize", onResize);
     document.addEventListener("visibilitychange", start);
     reduce.addEventListener("change", start);
     return () => {
       cancelAnimationFrame(raf);
-      window.removeEventListener("resize", resize);
+      window.removeEventListener("resize", onResize);
       document.removeEventListener("visibilitychange", start);
       reduce.removeEventListener("change", start);
     };
