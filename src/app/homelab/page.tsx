@@ -26,7 +26,7 @@ const diagrams = [
   },
   {
     title: "Local AI",
-    text: "A llama.cpp server runs an open-weight language model on the graphics card and exposes it through an OpenAI-style API. Home Assistant and an AI agent both use it, so prompts and answers stay on my own hardware.",
+    text: "A llama.cpp server runs an open-weight language model on the graphics card and exposes it through an OpenAI-style API. Home Assistant and Hermes, my assistant, both use it, so prompts and answers stay on my own hardware.",
     Svg: AiDiagram,
   },
 ];
@@ -89,9 +89,9 @@ export default function HomelabPage() {
         <div className="svc">
           {services.map((s, i) => (
             <Reveal key={s.name} delay={(i % 2) * 60}>
-              <div className="card lift" style={{ height: "100%" }}>
+              <div className="card lift" style={{ height: "100%", ...(s.status ? { borderStyle: "dashed" } : {}) }}>
                 <div className="card-body">
-                  <div className="svc-top"><h3>{s.name}</h3><span className="chip">{s.group}</span></div>
+                  <div className="svc-top"><h3>{s.name}</h3>{s.status ? <span className="chip accent">{s.status}</span> : <span className="chip">{s.group}</span>}</div>
                   <div className="what">{s.what}</div>
                   <p>{s.use}</p>
                 </div>
