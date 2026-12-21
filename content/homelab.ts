@@ -22,6 +22,7 @@ export type Service = {
   group: string;
   what: string;
   use: string;
+  status?: string;
 };
 
 export const services: Service[] = [
@@ -74,10 +75,17 @@ export const services: Service[] = [
     use: "Runs an open-weight model on the GPU and serves it to the rest of the lab through an OpenAI-style API.",
   },
   {
-    name: "AI agent",
+    name: "Hermes",
     group: "Local AI",
-    what: "Assistant on top of the model",
-    use: "An agent that uses the local model with tools, for chat and tasks that stay on my hardware.",
+    what: "Personal AI assistant",
+    use: "My own assistant, running on the local model with tools for chat and everyday tasks. I talk to it from my phone, and prompts and answers never leave the house.",
+  },
+  {
+    name: "Survival Agent Lab",
+    group: "Local AI",
+    what: "Reinforcement-learning training ground",
+    use: "A small 2D survival world where tiny RL models learn to gather, build and stay alive, and language-model agents play the same world through text. It has its own container and the graphics card while it runs.",
+    status: "In progress",
   },
   {
     name: "File share",
