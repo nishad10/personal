@@ -84,7 +84,7 @@ export const projects: Project[] = [
     tags: ["VS Code extension", "TypeScript", "Canvas", "Open source"],
     repos: [{ label: "json-flow-viewer", url: "https://github.com/nishad10/json-flow-viewer" }],
     live: { url: "https://nishad10.github.io/json-flow-viewer/", label: "Try the live demo" },
-    image: "/projects/json-flow-viewer.png",
+    image: "/projects/json-flow-viewer.webp",
     post: "shipping-my-first-vs-code-extension",
     status: "Shipped",
   },

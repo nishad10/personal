@@ -2,7 +2,7 @@ import Link from "next/link";
 import Reveal from "@/components/Reveal";
 import ProjectCard from "@/components/ProjectCard";
 import BlackHole from "@/components/BlackHole";
-import { ArrowRight, SocialIcon, Sparkle } from "@/components/Icons";
+import { ArrowRight, SocialIcon } from "@/components/Icons";
 import { activeSocials, site } from "@content/site";
 import { featuredProjects } from "@content/projects";
 import { work, education } from "@content/experience";
@@ -20,7 +20,22 @@ export default function Home() {
     <div className="wrap">
       <section className="hero">
         <BlackHole />
-        <div>
+        <div className="hero-main">
+          {/* One portrait, two treatments: the spans dress it as the
+              "orbital" portrait in horizon mode and the "halo" portrait in
+              singularity mode (see .hero-photo in globals.css). The black
+              hole itself stays empty — the portrait never goes inside it. */}
+          <Reveal delay={40} className="hero-photo">
+            <span className="hp-glow" aria-hidden="true" />
+            <span className="hp-ring hp-ring-2" aria-hidden="true" />
+            <span className="hp-ring hp-ring-1" aria-hidden="true" />
+            <span className="hp-star" aria-hidden="true" />
+            <span className="hp-arc" aria-hidden="true" />
+            <span className="hp-arc2" aria-hidden="true" />
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={photo} alt={`Portrait of ${site.name}`} width={460} height={460} />
+            <span className="hp-label" aria-hidden="true" />
+          </Reveal>
           <Reveal><span className="eyebrow">{site.role} at {site.company}</span></Reveal>
           <Reveal delay={60}><h1>Hi, I&apos;m <span className="grad-text">{site.shortName}</span>.</h1></Reveal>
           <Reveal delay={120}>
@@ -38,14 +53,12 @@ export default function Home() {
               <Link className="btn primary" href="/projects">See projects <ArrowRight /></Link>
             </div>
           </Reveal>
+          <Reveal delay={240}>
+            <p className="hero-loc"><i /> {site.location}</p>
+          </Reveal>
         </div>
-        <Reveal delay={120} className="hero-photo">
-          <div className="ring" />
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={photo} alt={`Portrait of ${site.name}`} width={460} height={460} />
-          <Sparkle className="spark" />
-          <div className="tag"><i /> {site.location}</div>
-        </Reveal>
+        <span className="bh-tag" aria-hidden="true" />
+        <span className="light-note" aria-hidden="true">this is as light as it gets.</span>
       </section>
 
       <Reveal>
@@ -65,7 +78,7 @@ export default function Home() {
         </Reveal>
         <div className="grid-3">
           {featuredProjects.map((p, i) => (
-            <Reveal key={p.slug} delay={i * 80}><ProjectCard project={p} /></Reveal>
+            <Reveal key={p.slug} delay={i * 70}><ProjectCard project={p} /></Reveal>
           ))}
         </div>
       </section>
@@ -97,7 +110,7 @@ export default function Home() {
               </div>
             </div>
           </Reveal>
-          <Reveal delay={80}>
+          <Reveal delay={70}>
             <div className="card lift" style={{ height: "100%" }}>
               <div className="card-body teaser">
                 <h3>Homelab</h3>
@@ -109,7 +122,7 @@ export default function Home() {
               </div>
             </div>
           </Reveal>
-          <Reveal delay={160}>
+          <Reveal delay={140}>
             <div className="card lift" style={{ height: "100%" }}>
               <div className="card-body teaser">
                 <h3>Blog</h3>
