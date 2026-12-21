@@ -85,6 +85,7 @@ export const projects: Project[] = [
     repos: [{ label: "json-flow-viewer", url: "https://github.com/nishad10/json-flow-viewer" }],
     live: { url: "https://nishad10.github.io/json-flow-viewer/", label: "Try the live demo" },
     image: "/projects/json-flow-viewer.png",
+    post: "shipping-my-first-vs-code-extension",
     status: "Shipped",
   },
   {
