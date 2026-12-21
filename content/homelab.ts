@@ -13,7 +13,7 @@ export const hardware = [
   { label: "CPU", value: "Intel Core i3-8100", note: "4 cores" },
   { label: "Memory", value: "32 GB", note: "DDR4" },
   { label: "Fast storage", value: "NVMe SSD", note: "System and guest disks" },
-  { label: "Bulk storage", value: "3 × 3 TB", note: "ZFS raidz1" },
+  { label: "Bulk storage", value: "3 × 3 TB", note: "ZFS raidz1, about 6 TB usable" },
   { label: "GPU", value: "RTX 5060 Ti", note: "16 GB, for local AI" },
 ];
 
@@ -84,6 +84,38 @@ export const services: Service[] = [
     group: "Storage",
     what: "Network file server",
     use: "Shared folders on the ZFS pool for the computers at home.",
+  },
+];
+
+export const raidIntro = [
+  "The bulk storage is three ordinary 3 TB hard drives that ZFS runs as one pool, in a layout called raidz1. Together they behave like a single drive of about 6 TB — with one trick that matters: any one of the three drives can die, completely, and nothing is lost.",
+  "Here is how that works, without the jargon.",
+];
+
+export const raidPoints = [
+  {
+    title: "Data is spread across all three",
+    text: "Nothing lives on just one drive. Every file is cut into blocks, and the blocks are striped across all three drives, so each drive holds pieces of everything rather than whole files.",
+  },
+  {
+    title: "Every stripe carries a spare piece",
+    text: "For each set of blocks, ZFS also writes one extra block called parity — the result of a simple calculation over the others. If any block in the set goes missing, the same calculation run backwards recreates it. The parity blocks rotate across the drives, so no single drive is the special one.",
+  },
+  {
+    title: "The cost is one drive of space",
+    text: "Parity takes room: three 3 TB drives hold 9 TB raw, and roughly one drive's worth is spent on parity, leaving about 6 TB usable. That space is the insurance premium, paid once, up front.",
+  },
+  {
+    title: "When a drive dies, nothing stops",
+    text: "The pool keeps running in a degraded state, serving files by rebuilding the missing pieces on the fly. I swap in a fresh drive and ZFS resilvers — it copies back only the data that drive should hold — which takes a few hours for drives this size. Then the pool is whole again.",
+  },
+  {
+    title: "Every block is checksummed",
+    text: "ZFS stores a checksum with every block and verifies it on every read. If a drive quietly returns damaged data — the slow rot that old drives suffer from — the checksum catches it and ZFS repairs that block from parity before anything upstream ever sees it. A monthly scrub reads the whole pool for exactly this, so corruption is found while it is still fixable.",
+  },
+  {
+    title: "What it does not protect against",
+    text: "Raidz1 survives exactly one dead drive; a second failure before the rebuild finishes would take the pool with it. And it is not a backup: delete a file and it is deleted from all three drives at once. That is why the containers and VMs also get separate scheduled backups — RAID keeps things running, backups bring things back.",
   },
 ];
 
