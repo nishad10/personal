@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Reveal from "@/components/Reveal";
 import { AiDiagram, GuestDiagram, NetworkDiagram, StorageDiagram } from "@/components/Diagrams";
-import { hardware, homelabIntro, lessons, services, upkeep } from "@content/homelab";
+import { hardware, homelabIntro, lessons, raidIntro, raidPoints, services, upkeep } from "@content/homelab";
 
 export const metadata: Metadata = {
   title: "Homelab",
@@ -21,7 +21,7 @@ const diagrams = [
   },
   {
     title: "Storage",
-    text: "Two tiers. A fast SSD holds the system and each guest's own disk. Three hard drives in ZFS raidz1 hold the big stuff: media and shared folders.",
+    text: "Two tiers. A fast SSD holds the system and each guest's own disk. Three hard drives in ZFS raidz1 hold the big stuff — media and shared folders — and any one of them can fail without losing data. The deep dive below explains how.",
     Svg: StorageDiagram,
   },
   {
@@ -66,6 +66,22 @@ export default function HomelabPage() {
             </Reveal>
           ))}
         </div>
+      </section>
+
+      <section className="section">
+        <Reveal><div className="section-head"><div><span className="eyebrow">Deep dive</span><h2>How the storage survives a dead drive</h2></div></div></Reveal>
+        <Reveal>
+          <div style={{ maxWidth: "72ch" }}>
+            {raidIntro.map((p, i) => (<p key={i} style={i ? { marginTop: 12 } : undefined}>{p}</p>))}
+          </div>
+        </Reveal>
+        <Reveal>
+          <div className="upkeep" style={{ marginTop: 20 }}>
+            {raidPoints.map((r) => (
+              <div className="card" key={r.title}><div className="card-body"><h3>{r.title}</h3><p>{r.text}</p></div></div>
+            ))}
+          </div>
+        </Reveal>
       </section>
 
       <section className="section">
