@@ -50,6 +50,44 @@ export type Project = {
 
 export const projects: Project[] = [
   {
+    slug: "json-flow-viewer",
+    name: "JSON Flow Viewer",
+    art: "tab",
+    year: "2026",
+    summary:
+      "A VS Code extension (with a web version) that turns JSON and JSONL files into a flowchart, built to stay fast on files with millions of nodes, where the viewers I tried give up.",
+    sections: [
+      {
+        title: "Why I built it",
+        body: [
+          "I spend a lot of time in JSON logs from my reinforcement learning experiments: thousands of near-identical step objects in one file, twenty thousand nodes in a small one and well over two hundred thousand in a big one. The flowchart viewer I found on the VS Code Marketplace gave up somewhere around ten thousand nodes, so I built the one I wanted.",
+        ],
+      },
+      {
+        title: "What it does",
+        body: [
+          "Open any .json or .jsonl file as a flowchart of cards: one card per object or array, its primitive values as rows inside it, and numeric grids drawn as heatmaps instead of hundreds of tiny nodes. On top of that: full-text search with jump-to-result, bookmarks, an array profiler, a walk mode that steps through records, a predicate filter, and a compare view that diffs two files.",
+          "It is published on the VS Code Marketplace, and the web version at the demo link runs the same engine entirely in your browser: pick a file and it never leaves your machine.",
+        ],
+      },
+      {
+        title: "How it works",
+        list: [
+          "Index, don't parse: one streaming pass records every node's byte offset, type, depth and child count into flat arrays. A node is only materialized when you expand it.",
+          "Draw only what is expanded: a Canvas 2D renderer over aggregated cards, with a tidy-tree layout over the visible cards only. A 200k-node file opens as three cards.",
+          "Layout, not drawing, is the real bottleneck in graph viewers, and JSON is a tree, so no graph layout engine is needed.",
+          "Stress-tested rather than vibes-based: the harness indexed a synthetic file of about ten million nodes on a small shared VM. The practical ceiling on a desktop is RAM, not the renderer.",
+          "The engine (indexer, display model, layout) is a standalone npm package, @nishad10/json-flow-viewer-core, so other tools can build on it.",
+        ],
+      },
+    ],
+    tags: ["VS Code extension", "TypeScript", "Canvas", "Open source"],
+    repos: [{ label: "json-flow-viewer", url: "https://github.com/nishad10/json-flow-viewer" }],
+    live: { url: "https://nishad10.github.io/json-flow-viewer/", label: "Try the live demo" },
+    image: "/projects/json-flow-viewer.png",
+    status: "Shipped",
+  },
+  {
     slug: "pinnedmaps",
     name: "PinnedMaps",
     art: "map",
