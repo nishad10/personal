@@ -301,11 +301,11 @@ main { flex: 1; position: relative; z-index: 1; overflow-x: clip; animation: pag
 .hero-photo .hp-glow, .hero-photo .hp-ring, .hero-photo .hp-star, .hero-photo .hp-arc, .hero-photo .hp-arc2, .hero-photo .hp-label { position: absolute; display: none; }
 
 /* -- Horizon: orbital -- */
-[data-theme="horizon"] .hero-photo { width: 172px; height: 172px; }
-[data-theme="horizon"] .hero-photo img { left: 22px; top: 22px; width: 128px; height: 128px; border: 0; box-shadow: 0 0 0 2px rgba(255, 205, 120, 0.9), 0 0 26px rgba(255, 150, 50, 0.45); }
+[data-theme="horizon"] .hero-photo { width: 216px; height: 216px; }
+[data-theme="horizon"] .hero-photo img { left: 28px; top: 28px; width: 160px; height: 160px; border: 0; box-shadow: 0 0 0 2px rgba(255, 205, 120, 0.9), 0 0 26px rgba(255, 150, 50, 0.45); }
 [data-theme="horizon"] .hero-photo .hp-glow { display: block; inset: 0; border-radius: 50%; background: radial-gradient(circle, rgba(255, 140, 40, 0.16) 0%, transparent 68%); animation: glow-breathe 9s ease-in-out infinite alternate; }
 [data-theme="horizon"] .hero-photo .hp-arc { display: block; inset: 0; border-radius: 50%; border: 2px solid transparent; border-top-color: rgba(255, 196, 110, 0.9); border-right-color: rgba(255, 150, 50, 0.3); transform: rotate(-38deg); }
-[data-theme="horizon"] .hero-photo .hp-arc2 { display: block; inset: 11px; border-radius: 50%; border: 1px solid transparent; border-top-color: rgba(255, 224, 170, 0.38); transform: rotate(-8deg); }
+[data-theme="horizon"] .hero-photo .hp-arc2 { display: block; inset: 14px; border-radius: 50%; border: 1px solid transparent; border-top-color: rgba(255, 224, 170, 0.38); transform: rotate(-8deg); }
 @keyframes glow-breathe { from { opacity: 0.78; transform: scale(1); } to { opacity: 1; transform: scale(1.035); } }
 
 /* -- Singularity: halo -- */
@@ -319,6 +319,31 @@ main { flex: 1; position: relative; z-index: 1; overflow-x: clip; animation: pag
 [data-theme="singularity"] .hero-photo .hp-label::after { content: "Singularity"; }
 @keyframes halo-breathe { from { opacity: 0.8; transform: scale(1); } to { opacity: 1; transform: scale(1.07); } }
 @keyframes ring-breathe { from { opacity: 0.65; } to { opacity: 1; } }
+
+/* -- Singularity, wide screens: the halo portrait leaves the text flow
+   and takes the empty right side of the hero, centred against the
+   headline block. .hero-main goes static so the portrait anchors to
+   .hero itself (its containing block), and centring is done with
+   margin-top rather than transform so the Reveal fade-up still owns
+   the transform. The +24px in top corrects for the hero's asymmetric
+   padding (104px top / 56px bottom), landing the box's centre on the
+   headline block's centre. Below this width the portrait stays
+   stacked above the headline. */
+@media (min-width: 1001px) {
+  /* The stronger selector beats the singularity hero-main width
+     override further down; 600px keeps the lead text clear of the
+     portrait circle (whose left edge sits at 617px in wrap coords). */
+  [data-theme="singularity"] .hero .hero-main { position: static; max-width: 600px; }
+  [data-theme="singularity"] .hero-photo {
+    position: absolute; right: 20px; top: calc(50% + 24px); margin-top: -162px; margin-bottom: 0;
+    width: 260px; height: 324px;
+  }
+  [data-theme="singularity"] .hero-photo img { left: 25px; top: 92px; width: 210px; height: 210px; }
+  [data-theme="singularity"] .hero-photo .hp-star { left: 126px; top: 48px; }
+  [data-theme="singularity"] .hero-photo .hp-ring-1 { left: 45px; top: -34px; width: 170px; height: 170px; }
+  [data-theme="singularity"] .hero-photo .hp-ring-2 { left: -30px; top: -109px; width: 320px; height: 320px; }
+  [data-theme="singularity"] .hero-photo .hp-label { left: 25px; top: 308px; }
+}
 
 /* The black hole exists in horizon mode only, and its core is pure
    black — nothing is ever placed inside it. */
@@ -339,14 +364,14 @@ main { flex: 1; position: relative; z-index: 1; overflow-x: clip; animation: pag
   [data-theme="singularity"] .hero { padding-top: 64px; }
   [data-theme="horizon"] .hero > .blackhole { width: 320px; height: 320px; right: -130px; top: -10px; opacity: 0.6; }
   [data-theme="horizon"] .bh-tag { display: none; }
-  [data-theme="horizon"] .hero-photo { width: 140px; height: 140px; }
-  [data-theme="horizon"] .hero-photo img { left: 18px; top: 18px; width: 104px; height: 104px; }
-  [data-theme="singularity"] .hero-photo { width: 230px; height: 200px; }
-  [data-theme="singularity"] .hero-photo img { top: 52px; width: 120px; height: 120px; }
-  [data-theme="singularity"] .hero-photo .hp-star { left: 57px; top: 20px; }
-  [data-theme="singularity"] .hero-photo .hp-ring-1 { left: 8px; top: -28px; width: 104px; height: 104px; }
-  [data-theme="singularity"] .hero-photo .hp-ring-2 { left: -40px; top: -76px; width: 200px; height: 200px; }
-  [data-theme="singularity"] .hero-photo .hp-label { left: 148px; top: 106px; }
+  [data-theme="horizon"] .hero-photo { width: 160px; height: 160px; }
+  [data-theme="horizon"] .hero-photo img { left: 16px; top: 16px; width: 128px; height: 128px; }
+  [data-theme="singularity"] .hero-photo { width: 280px; height: 214px; margin: 0 auto 26px; }
+  [data-theme="singularity"] .hero-photo img { top: 64px; width: 150px; height: 150px; }
+  [data-theme="singularity"] .hero-photo .hp-star { left: 71px; top: 26px; }
+  [data-theme="singularity"] .hero-photo .hp-ring-1 { left: 10px; top: -35px; width: 130px; height: 130px; }
+  [data-theme="singularity"] .hero-photo .hp-ring-2 { left: -50px; top: -95px; width: 250px; height: 250px; }
+  [data-theme="singularity"] .hero-photo .hp-label { left: 184px; top: 131px; }
 }
 
 .facts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); overflow: hidden; }
