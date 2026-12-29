@@ -6,6 +6,8 @@
  * BlackHole.tsx uses — SVG presentation attributes cannot read var()), so the
  * diagrams re-skin with the rest of the site in both themes.
  */
+import { guests } from "@content/homelab";
+
 const T = "var(--teal)";
 const I = "var(--indigo)";
 const TEXT = "var(--text)";
@@ -98,17 +100,27 @@ export function NetworkDiagram() {
   );
 }
 
+/**
+ * The service containers shown in the guest diagram, in display order.
+ * Identity comes from `guests` in content/homelab.ts (so the diagram and
+ * the page's guest list cannot drift apart); only the one-line captions
+ * and FileServer's friendlier display name are diagram-specific. Home
+ * Assistant gets its own VM zone above, and the networking container is
+ * not a service box, so neither appears here.
+ */
+const GUEST_BOXES: { id: string; title?: string; sub: string }[] = [
+  { id: "CT 601", sub: "media" },
+  { id: "CT 603", sub: "photos" },
+  { id: "CT 902", sub: "video downloads" },
+  { id: "CT 501", title: "File share", sub: "network folders" },
+  { id: "CT 503", sub: "metrics" },
+  { id: "CT 702", sub: "assistant" },
+  { id: "CT 701", sub: "model server" },
+  { id: "CT 703", sub: "RL training" },
+];
+
 export function GuestDiagram() {
-  const cts = [
-    ["Plex", "media"],
-    ["Immich", "photos"],
-    ["MeTube", "video downloads"],
-    ["File share", "network folders"],
-    ["Monitoring", "metrics"],
-    ["Hermes", "assistant"],
-    ["llama.cpp", "model server"],
-    ["AgentLab", "RL training"],
-  ];
+  const cts = GUEST_BOXES.map((b) => [b.title ?? guests.find((g) => g.id === b.id)?.name ?? b.id, b.sub] as const);
   return (
     <Svg h={400} label="Guest layout: one Proxmox host runs Home Assistant in a virtual machine and the other services in Linux containers; the GPU is passed through to the container that runs the language model.">
       <rect x={20} y={20} width={720} height={360} rx="18" style={{ fill: TEXT, fillOpacity: 0.015, stroke: "var(--line)" }} />
