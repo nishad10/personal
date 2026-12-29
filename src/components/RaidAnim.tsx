@@ -7,14 +7,16 @@
  *   E 0101 ⊕ F 1110 = P 1011      B = A ⊕ P = 1010 ⊕ 1100 = 0110
  * Base (no-animation) state is the healthy, fully written array, so the
  * diagram still reads correctly with reduced motion or no CSS animation.
+ *
+ * Colours come from the theme variables via style props (SVG presentation
+ * attributes cannot read var()): teal = data, warn = parity, error = failure.
  */
-const T = "#5eead4";
-const TEXT = "#e9edf4";
-const MUTED = "#a3adbd";
-const FAINT = "#7c8798";
-const LINE = "rgba(255,255,255,0.16)";
-const AMBER = "#fbbf24";
-const RED = "#f87171";
+const T = "var(--teal)";
+const TEXT = "var(--text)";
+const MUTED = "var(--muted)";
+const FAINT = "var(--faint)";
+const AMBER = "var(--warn)";
+const RED = "var(--error)";
 const FONT = "var(--font-geist-sans), system-ui, sans-serif";
 const MONO = "var(--font-geist-mono), ui-monospace, monospace";
 
@@ -59,16 +61,14 @@ function BlockRect({ b }: { b: Block }) {
   ]
     .filter(Boolean)
     .join(" ");
-  const stroke = b.parity ? "rgba(251,191,36,0.55)" : "rgba(94,234,212,0.5)";
-  const fill = b.parity ? "rgba(251,191,36,0.10)" : "rgba(94,234,212,0.08)";
-  const title = b.parity ? AMBER : T;
+  const accent = b.parity ? AMBER : T;
   return (
     <g className={cls}>
-      <rect x={x} y={y} width={BLOCK_W} height={BLOCK_H} rx="10" fill={fill} stroke={stroke} />
-      <text x={x + BLOCK_W / 2} y={y + 26} textAnchor="middle" fill={title} fontFamily={FONT} fontSize="15" fontWeight="600">
+      <rect x={x} y={y} width={BLOCK_W} height={BLOCK_H} rx="10" style={{ fill: accent, fillOpacity: b.parity ? 0.1 : 0.08, stroke: accent, strokeOpacity: b.parity ? 0.55 : 0.5 }} />
+      <text x={x + BLOCK_W / 2} y={y + 26} textAnchor="middle" style={{ fill: accent }} fontFamily={FONT} fontSize="15" fontWeight="600">
         {b.parity ? `P${b.row + 1}` : b.label}
       </text>
-      <text x={x + BLOCK_W / 2} y={y + 47} textAnchor="middle" fill={MUTED} fontFamily={MONO} fontSize="12.5" letterSpacing="2">
+      <text x={x + BLOCK_W / 2} y={y + 47} textAnchor="middle" style={{ fill: MUTED }} fontFamily={MONO} fontSize="12.5" letterSpacing="2">
         {b.bits}
       </text>
     </g>
@@ -83,7 +83,7 @@ export default function RaidAnim() {
     <svg viewBox="0 0 720 408" role="img" aria-label="Animation of raidz1: data blocks A to F are striped across three drives with one rotating parity block per stripe. Drive 2 fails, and block B is rebuilt by XOR-ing A and the parity block." style={{ width: "100%", height: "auto", display: "block" }}>
       {/* stripe labels */}
       {ROW_Y.map((y, i) => (
-        <text key={i} x={100} y={y + BLOCK_H / 2 + 4} textAnchor="end" fill={FAINT} fontFamily={MONO} fontSize="10.5" letterSpacing="1.2">
+        <text key={i} x={100} y={y + BLOCK_H / 2 + 4} textAnchor="end" style={{ fill: FAINT }} fontFamily={MONO} fontSize="10.5" letterSpacing="1.2">
           {`STRIPE ${i + 1}`}
         </text>
       ))}
@@ -91,11 +91,11 @@ export default function RaidAnim() {
       {/* drives */}
       {DRIVES.map((d, i) => (
         <g key={i}>
-          <rect x={d.x} y={64} width={150} height={282} rx="16" fill="rgba(255,255,255,0.02)" stroke={LINE} />
-          <text x={d.x + 75} y={34} textAnchor="middle" fill={TEXT} fontFamily={FONT} fontSize="14.5" fontWeight="600">
+          <rect x={d.x} y={64} width={150} height={282} rx="16" style={{ fill: TEXT, fillOpacity: 0.02, stroke: "var(--line)" }} />
+          <text x={d.x + 75} y={34} textAnchor="middle" style={{ fill: TEXT }} fontFamily={FONT} fontSize="14.5" fontWeight="600">
             {d.name}
           </text>
-          <text x={d.x + 75} y={53} textAnchor="middle" fill={FAINT} fontFamily={MONO} fontSize="10.5">
+          <text x={d.x + 75} y={53} textAnchor="middle" style={{ fill: FAINT }} fontFamily={MONO} fontSize="10.5">
             3 TB
           </text>
         </g>
@@ -108,41 +108,41 @@ export default function RaidAnim() {
 
       {/* drive 2 failure overlay */}
       <g className="ra-fail" opacity={0}>
-        <rect x={d2.x} y={64} width={150} height={282} rx="16" fill="rgba(248,113,113,0.05)" stroke="rgba(248,113,113,0.65)" />
-        <line x1={d2.x + 52} y1={182} x2={d2.x + 98} y2={228} stroke={RED} strokeWidth="3.5" strokeLinecap="round" />
-        <line x1={d2.x + 98} y1={182} x2={d2.x + 52} y2={228} stroke={RED} strokeWidth="3.5" strokeLinecap="round" />
-        <text x={d2.x + 75} y={368 - 40} textAnchor="middle" fill={RED} fontFamily={MONO} fontSize="11" letterSpacing="1.5">
+        <rect x={d2.x} y={64} width={150} height={282} rx="16" style={{ fill: RED, fillOpacity: 0.05, stroke: RED, strokeOpacity: 0.65 }} />
+        <line x1={d2.x + 52} y1={182} x2={d2.x + 98} y2={228} style={{ stroke: RED }} strokeWidth="3.5" strokeLinecap="round" />
+        <line x1={d2.x + 98} y1={182} x2={d2.x + 52} y2={228} style={{ stroke: RED }} strokeWidth="3.5" strokeLinecap="round" />
+        <text x={d2.x + 75} y={368 - 40} textAnchor="middle" style={{ fill: RED }} fontFamily={MONO} fontSize="11" letterSpacing="1.5">
           DRIVE FAILED
         </text>
       </g>
 
       {/* rebuilt B ghost */}
       <g className="ra-rebuilt" opacity={0}>
-        <rect x={bX} y={bY} width={BLOCK_W} height={BLOCK_H} rx="10" fill="rgba(94,234,212,0.14)" stroke={T} strokeWidth="1.6" strokeDasharray="6 5" />
-        <text x={bX + BLOCK_W / 2} y={bY + 26} textAnchor="middle" fill={T} fontFamily={FONT} fontSize="15" fontWeight="600">
+        <rect x={bX} y={bY} width={BLOCK_W} height={BLOCK_H} rx="10" style={{ fill: T, fillOpacity: 0.14, stroke: T }} strokeWidth="1.6" strokeDasharray="6 5" />
+        <text x={bX + BLOCK_W / 2} y={bY + 26} textAnchor="middle" style={{ fill: T }} fontFamily={FONT} fontSize="15" fontWeight="600">
           B
         </text>
-        <text x={bX + BLOCK_W / 2} y={bY + 47} textAnchor="middle" fill={TEXT} fontFamily={MONO} fontSize="12.5" letterSpacing="2">
+        <text x={bX + BLOCK_W / 2} y={bY + 47} textAnchor="middle" style={{ fill: TEXT }} fontFamily={MONO} fontSize="12.5" letterSpacing="2">
           0110
         </text>
       </g>
 
       {/* rebuild equation */}
-      <text className="ra-eq" opacity={0} x={360} y={372} textAnchor="middle" fill={TEXT} fontFamily={MONO} fontSize="13.5">
+      <text className="ra-eq" opacity={0} x={360} y={372} textAnchor="middle" style={{ fill: TEXT }} fontFamily={MONO} fontSize="13.5">
         B = A ⊕ P1 = 1010 ⊕ 1100 = 0110
       </text>
 
       {/* captions */}
-      <text className="ra-cap ra-cap-1" x={360} y={398} textAnchor="middle" fill={MUTED} fontFamily={FONT} fontSize="13.5">
+      <text className="ra-cap ra-cap-1" x={360} y={398} textAnchor="middle" style={{ fill: MUTED }} fontFamily={FONT} fontSize="13.5">
         Data is split into blocks and striped across all three drives
       </text>
-      <text className="ra-cap ra-cap-2" opacity={0} x={360} y={398} textAnchor="middle" fill={MUTED} fontFamily={FONT} fontSize="13.5">
+      <text className="ra-cap ra-cap-2" opacity={0} x={360} y={398} textAnchor="middle" style={{ fill: MUTED }} fontFamily={FONT} fontSize="13.5">
         Every stripe adds one parity block, P = A ⊕ B — and it rotates
       </text>
-      <text className="ra-cap ra-cap-3" opacity={0} x={360} y={398} textAnchor="middle" fill={MUTED} fontFamily={FONT} fontSize="13.5">
+      <text className="ra-cap ra-cap-3" opacity={0} x={360} y={398} textAnchor="middle" style={{ fill: MUTED }} fontFamily={FONT} fontSize="13.5">
         Drive 2 dies. Every block on it is missing — and nothing is lost
       </text>
-      <text className="ra-cap ra-cap-4" opacity={0} x={360} y={398} textAnchor="middle" fill={MUTED} fontFamily={FONT} fontSize="13.5">
+      <text className="ra-cap ra-cap-4" opacity={0} x={360} y={398} textAnchor="middle" style={{ fill: MUTED }} fontFamily={FONT} fontSize="13.5">
         B is rebuilt from its stripe's survivors — the same trick rebuilds the rest
       </text>
     </svg>
