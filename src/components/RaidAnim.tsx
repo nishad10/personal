@@ -143,7 +143,7 @@ export default function RaidAnim() {
         Drive 2 dies. Every block on it is missing — and nothing is lost
       </text>
       <text className="ra-cap ra-cap-4" opacity={0} x={360} y={398} textAnchor="middle" style={{ fill: MUTED }} fontFamily={FONT} fontSize="13.5">
-        B is rebuilt from its stripe's survivors — the same trick rebuilds the rest
+        B is rebuilt from its stripe&rsquo;s survivors — the same trick rebuilds the rest
       </text>
     </svg>
   );
