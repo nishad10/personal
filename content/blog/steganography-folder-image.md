@@ -5,9 +5,6 @@ summary: "What I learned about steganography after the youtube-dl takedown, and 
 originalUrl: "https://dev.to/nishad10/steganography-folder-image-5d0m"
 project: "file2png"
 tags: ["Steganography", "ImageMagick", "Shell"]
-imageFallbacks:
-  "/blog/steganography-terminal-output.webp": "https://dev-to-uploads.s3.amazonaws.com/i/7f5qu0qfh7e4p8wuipyc.png"
-  "/blog/steganography-youtube-dl-as-image-preview.webp": "https://dev-to-uploads.s3.amazonaws.com/i/3vipdj6nft67kz6ur163.png"
 ---
 
 I spent the last two days reading and learning some cool things related to steganography. After the recent youtube-dl takedown, I saw a few tweets with images and videos that were actually the project's source code repository in image or video form, which piqued my interest. In this post, I will go over steganography in general and then walk you through how to convert a folder into a single image file that can be shared and later restored to the original folder.
@@ -104,14 +101,14 @@ Let's finish by accomplishing our objective: converting a folder to an image and
 
 ### This is how it looked on my end
 
-[![Terminal output of the script converting the youtube-dl folder to an image and restoring it](/blog/steganography-terminal-output.webp)](https://dev-to-uploads.s3.amazonaws.com/i/7f5qu0qfh7e4p8wuipyc.png)
+[![Terminal output of the script converting the youtube-dl folder to an image and restoring it](/blog/steganography-terminal-output.webp)](/blog/steganography-terminal-output.png)
 
 This was the first time I played around with file conversions and images. Let me know if I misunderstood anything, and feel free to correct me on anything above.
 
 ### Here is the image our program created
 
-Download here: [https://dev-to-uploads.s3.amazonaws.com/i/3vipdj6nft67kz6ur163.png](https://dev-to-uploads.s3.amazonaws.com/i/3vipdj6nft67kz6ur163.png)
+Download here: [steganography-youtube-dl-as-image.png](/blog/steganography-youtube-dl-as-image.png)
 
-![The youtube-dl repository stored as a single square image of coloured noise](/blog/steganography-youtube-dl-as-image-preview.webp)
+![The youtube-dl repository stored as a single square image of coloured noise](/blog/steganography-youtube-dl-as-image.png)
 
-*The picture above is a small preview. Use the download link for the full-size image, which is the one that can be restored to the original folder.*
+*The picture above is the full-size image itself, served exactly as created — download it as is and it can be restored to the original folder. Don't resize or re-save it; that would destroy the data.*
