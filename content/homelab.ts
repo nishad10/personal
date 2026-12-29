@@ -4,17 +4,67 @@
  * someone find or get into the machine.
  */
 export const homelabIntro = [
-  "One small server at home runs the things I would otherwise rent from someone else: my media library, my photos, my paperwork, my smart home and a language model that never leaves the house.",
+  "One small server at home runs the things I would otherwise rent from someone else: my media library, my photos, my files, my smart home, my own video downloads and a language model that never leaves the house.",
   "It is a single machine on purpose. Everything is a container or a virtual machine on Proxmox, so each service is boxed off from the others and can be backed up, moved or rebuilt on its own.",
 ];
 
 export const hardware = [
-  { label: "Hypervisor", value: "Proxmox VE", note: "Single node" },
+  { label: "Hypervisor", value: "Proxmox VE", note: "9.1, single node" },
   { label: "CPU", value: "Intel Core i3-8100", note: "4 cores" },
   { label: "Memory", value: "32 GB", note: "DDR4" },
-  { label: "Fast storage", value: "NVMe SSD", note: "System and guest disks" },
+  { label: "Fast storage", value: "NVMe SSD", note: "256 GB for the system and guest disks, plus a 64 GB backup drive" },
   { label: "Bulk storage", value: "3 × 3 TB", note: "ZFS raidz1, about 6 TB usable" },
-  { label: "GPU", value: "RTX 5060 Ti", note: "16 GB, for local AI" },
+  { label: "GPU", value: "RTX 5060 Ti", note: "16 GB, passed through for local AI" },
+];
+
+export type Guest = {
+  id: string;
+  name: string;
+  kind: string;
+  role: string;
+};
+
+/**
+ * The full guest list, as built. One service per guest is the rule; the
+ * numbers are the Proxmox guest IDs.
+ */
+export const guests: Guest[] = [
+  { id: "VM 100", name: "Home Assistant", kind: "Virtual machine", role: "Home automation and voice. The one full VM, so it gets its own kernel, add-ons and supervised updates." },
+  { id: "CT 501", name: "FileServer", kind: "Container", role: "SMB shares of the ZFS pool — how every computer, tablet and phone in the house reaches the files." },
+  { id: "CT 503", name: "Monitoring", kind: "Container", role: "Grafana dashboards over InfluxDB metrics, so trends show up before they become problems." },
+  { id: "CT 601", name: "Plex", kind: "Container", role: "The media server. Finished downloads are hardlinked into its library, so the torrent copy keeps seeding and nothing is stored twice." },
+  { id: "CT 603", name: "Immich", kind: "Container", role: "Self-hosted photo and video library, installed from source. Phone photos back up here instead of a cloud album." },
+  { id: "CT 701", name: "llama.cpp", kind: "Container", role: "The local model server, with the graphics card passed through. Currently paused — the card is busy with training." },
+  { id: "CT 702", name: "Hermes", kind: "Container", role: "My day-to-day assistant, running on the local model with tools for chat and everyday tasks." },
+  { id: "CT 703", name: "AgentLab", kind: "Container", role: "The Survival Agent Lab: reinforcement-learning research. It has the graphics card while a training run is on." },
+  { id: "CT 901", name: "Pirate", kind: "Container", role: "Networking and VPN duties for the lab." },
+  { id: "CT 902", name: "MeTube", kind: "Container", role: "YouTube downloads, new this week. Paste a link, yt-dlp fetches it onto the pool, and the file share serves it to the iPad, Mac or PC." },
+];
+
+export const flows = [
+  {
+    title: "Media",
+    text: "Downloads finish on the pool and are hardlinked into the Plex library — the same bytes under two names. Plex organises and renames its copy while the original keeps seeding, untouched.",
+  },
+  {
+    title: "YouTube",
+    text: "A link pasted into MeTube goes to yt-dlp, and the video lands on the ZFS pool next to everything else. From there the file share serves it on: VLC on the iPad, or straight to the Mac and the PC. Loaded up before a flight, it plays offline.",
+  },
+  {
+    title: "Local AI",
+    text: "Hermes and Home Assistant's voice assistant both talk to the one llama.cpp server through its API. There is a single graphics card, so it is shared by schedule: training gets it in blocks, the model server the rest of the time.",
+  },
+  {
+    title: "Access",
+    text: "Away from home, my devices join a private Tailscale network, and a subnet route makes the whole home network reachable through it. Every service works exactly as if I were sitting on the sofa.",
+  },
+];
+
+export const principles = [
+  "One service per container. If it breaks, it breaks alone, and it can be rebuilt without touching anything else.",
+  "Native installs over Docker, where the project allows it — one less layer between the service and the machine.",
+  "Configuration before code. Even the one fork I keep, MeTube, carries my changes as a small stack of patches rebased on top of upstream, so staying current stays boring.",
+  "Downloads land on shared storage and devices pull from there. Nothing important lives only on a laptop or a tablet.",
 ];
 
 export type Service = {
@@ -30,19 +80,20 @@ export const services: Service[] = [
     name: "Plex",
     group: "Media",
     what: "Media server",
-    use: "Movies, shows and music on every screen in the house, streamed from the ZFS pool.",
+    use: "Movies, shows and music on every screen in the house, streamed from the ZFS pool. Downloads are hardlinked into the library, so seeding never breaks.",
+  },
+  {
+    name: "MeTube",
+    group: "Media",
+    what: "YouTube downloads",
+    use: "I paste a link and yt-dlp fetches the video onto the pool — no app, no ads, and it works offline on a plane. It runs from my own fork of MeTube, kept current with upstream.",
+    status: "New",
   },
   {
     name: "Immich",
     group: "Photos",
     what: "Photo and video library",
     use: "Phone photos and videos back up here instead of a cloud album.",
-  },
-  {
-    name: "Paperless-ngx",
-    group: "Documents",
-    what: "Document archive",
-    use: "Scans and PDFs get read, tagged and made searchable, so paperwork is one search away.",
   },
   {
     name: "Home Assistant",
@@ -63,16 +114,16 @@ export const services: Service[] = [
     use: "My own devices reach the lab over a private network when I am away from home.",
   },
   {
-    name: "Grafana, InfluxDB and Loki",
+    name: "Grafana and InfluxDB",
     group: "Monitoring",
-    what: "Metrics, logs and dashboards",
+    what: "Metrics and dashboards",
     use: "One place to chart how the lab is doing over time, so trends show up before they become problems.",
   },
   {
     name: "llama.cpp",
     group: "Local AI",
     what: "Language model server",
-    use: "Runs an open-weight model on the GPU and serves it to the rest of the lab through an OpenAI-style API.",
+    use: "Runs Qwen4-35B-A3B, an open-weight model, on the GPU and serves it to the rest of the lab through an OpenAI-style API. It is paused at the moment — the card is on loan to RL training.",
   },
   {
     name: "Hermes",
@@ -91,7 +142,7 @@ export const services: Service[] = [
     name: "File share",
     group: "Storage",
     what: "Network file server",
-    use: "Shared folders on the ZFS pool for the computers at home.",
+    use: "Shared folders on the ZFS pool — how the computers, tablet and phones at home reach everything, downloads included.",
   },
 ];
 
@@ -142,7 +193,7 @@ export const upkeep = [
   },
   {
     title: "Trim and space watch",
-    text: "Scheduled trims hand freed blocks back to the SSD pool, and an hourly check sends an alert when storage starts filling up.",
+    text: "Twice a week, a scheduled trim hands freed blocks back from every guest to the SSD pool, and an hourly check sends an alert when storage starts filling up.",
   },
   {
     title: "Patching",

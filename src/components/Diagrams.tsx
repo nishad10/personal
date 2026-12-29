@@ -83,7 +83,7 @@ export function NetworkDiagram() {
 
       <rect x={470} y={56} width={248} height={286} rx="14" fill="rgba(94,234,212,0.04)" stroke="rgba(94,234,212,0.4)" />
       <text x={594} y={82} textAnchor="middle" fill={T} fontFamily={FONT} fontSize="14" fontWeight="600">Proxmox server</text>
-      <Box x={488} y={96} w={212} h={44} title="Plex · Immich · Paperless" />
+      <Box x={488} y={96} w={212} h={44} title="Plex · Immich · MeTube" />
       <Box x={488} y={148} w={212} h={44} title="Home Assistant" />
       <Box x={488} y={200} w={212} h={44} title="Grafana dashboards" />
       <Box x={488} y={252} w={212} h={44} title="Local AI" />
@@ -99,11 +99,12 @@ export function GuestDiagram() {
   const cts = [
     ["Plex", "media"],
     ["Immich", "photos"],
-    ["Paperless-ngx", "documents"],
+    ["MeTube", "video downloads"],
     ["File share", "network folders"],
-    ["Monitoring", "metrics and logs"],
+    ["Monitoring", "metrics"],
     ["Hermes", "assistant"],
     ["llama.cpp", "model server"],
+    ["AgentLab", "RL training"],
   ];
   return (
     <Svg h={400} label="Guest layout: one Proxmox host runs Home Assistant in a virtual machine and the other services in Linux containers; the GPU is passed through to the container that runs the language model.">
