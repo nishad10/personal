@@ -61,7 +61,7 @@ export default function HomelabPage() {
               <figure className="card diagram" style={{ margin: 0 }}>
                 <div className="diagram-head"><span className="num">0{i + 1}</span><h3>{title}</h3></div>
                 <p>{text}</p>
-                <div className="diagram-scroll" tabIndex={0} role="group" aria-label={`${title} diagram`}><Svg /></div>
+                <div className="diagram-scroll" tabIndex={0} role="group" aria-label={`${title} diagram, scrollable`}><Svg /></div>
                 <div className="scroll-hint">Swipe sideways to see the whole diagram</div>
               </figure>
             </Reveal>
