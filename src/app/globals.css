@@ -207,7 +207,7 @@ main { flex: 1; position: relative; z-index: 1; overflow-x: clip; animation: pag
 .theme-toggle { display: inline-flex; align-items: center; gap: 7px; font-family: var(--font-geist-mono), ui-monospace, monospace; font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; }
 .theme-toggle .tt-sep { color: var(--faint); opacity: 0.6; }
 .tt-opt {
-  display: inline-flex; align-items: center; gap: 6px; padding: 6px 2px;
+  display: inline-flex; align-items: center; gap: 6px; padding: 10px 4px;
   background: none; border: 0; cursor: pointer; font: inherit; color: var(--faint);
   transition: color 0.2s;
 }
@@ -894,7 +894,7 @@ dl { margin: 0; }
 [data-theme="singularity"] .card { border-radius: 10px; }
 [data-theme="singularity"] .card.lift:hover { transform: none; box-shadow: none; border-color: var(--line-strong); }
 [data-theme="singularity"] .prow:hover { transform: none; box-shadow: none; }
-[data-theme="singularity"] .btn { border-radius: 0; background: transparent; border-color: transparent; border-bottom: 1px solid var(--line-strong); padding: 6px 2px; }
+[data-theme="singularity"] .btn { border-radius: 0; background: transparent; border-color: transparent; border-bottom: 1px solid var(--line-strong); padding: 10px 2px; }
 [data-theme="singularity"] .btn:hover { transform: none; background: transparent; border-color: transparent; border-bottom-color: var(--teal); }
 [data-theme="singularity"] .btn.primary { background: transparent; color: var(--text); border-color: transparent; border-bottom: 1px solid var(--teal); }
 [data-theme="singularity"] .btn.primary:hover { background: transparent; filter: none; border-bottom-color: var(--teal); }
