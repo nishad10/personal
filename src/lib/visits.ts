@@ -56,6 +56,8 @@ export type DaySummary = {
   /** Working sets, only kept for today and yesterday so later flushes can de-duplicate. */
   _h?: string[];
   _hp?: string[];
+  /** Ids of visits already counted in this day, so a re-flush never counts one twice. */
+  _i?: string[];
 };
 
 export type MonthSummary = { month: string; updated: string; days: Record<string, DaySummary> };
@@ -171,13 +173,18 @@ async function loadMonth(month: string, fresh: boolean): Promise<MonthSummary | 
   return parsed;
 }
 
-/** Add visits to a month summary. Pure apart from mutating `sum`. */
+/** Add visits to a month summary. Pure apart from mutating `sum`. Idempotent per visit id. */
 export function addToMonth(sum: MonthSummary, visits: Visit[]): void {
   for (const v of visits) {
     const date = dayOf(v.t);
-    const day = (sum.days[date] ??= { views: 0, visitors: 0, paths: {}, countries: {}, referrers: {}, devices: {}, _h: [], _hp: [] });
+    const day = (sum.days[date] ??= { views: 0, visitors: 0, paths: {}, countries: {}, referrers: {}, devices: {}, _h: [], _hp: [], _i: [] });
     day._h ??= [];
     day._hp ??= [];
+    day._i ??= [];
+    // A flush that saved its summary but died before clearing the buffer
+    // re-presents the same visits next time; count each id only once.
+    if (day._i.includes(v.i)) continue;
+    day._i.push(v.i);
     day.views += 1;
     const page = (day.paths[v.p] ??= { v: 0, u: 0 });
     page.v += 1;
@@ -194,7 +201,7 @@ export function addToMonth(sum: MonthSummary, visits: Visit[]): void {
 function trimOldDays(sum: MonthSummary, today: string): void {
   const yesterday = new Date(Date.parse(`${today}T00:00:00Z`) - 86400000).toISOString().slice(0, 10);
   for (const [date, day] of Object.entries(sum.days)) {
-    if (date !== today && date !== yesterday) { delete day._h; delete day._hp; }
+    if (date !== today && date !== yesterday) { delete day._h; delete day._hp; delete day._i; }
   }
 }
 
@@ -316,7 +323,7 @@ export async function flush(fromCron = false, force = false): Promise<FlushResul
 
 // ---------- Reading for the stats page ----------
 
-export type StatsDay = Omit<DaySummary, "_h" | "_hp"> & { date: string };
+export type StatsDay = Omit<DaySummary, "_h" | "_hp" | "_i"> & { date: string };
 export type Stats = {
   store: ReturnType<typeof storeKind>;
   generated: string;
