@@ -1,15 +1,23 @@
+"use client";
+
 import dynamic from "next/dynamic";
 import type { Project } from "@content/projects";
 
 // Each playground is its own chunk, loaded only on the project pages that
 // actually have that demo — previously all six shipped in the first load of
-// every project page and exactly one was ever rendered.
-const AirportPlayground = dynamic(() => import("./AirportPlayground"));
-const SearchPlayground = dynamic(() => import("./SearchPlayground"));
-const NewTabSimulator = dynamic(() => import("./NewTabSimulator"));
-const FaceMock = dynamic(() => import("./FaceMock"));
-const PrologPlayground = dynamic(() => import("./PrologPlayground"));
-const FruitShopPlayground = dynamic(() => import("./FruitShopPlayground"));
+// every project page and exactly one was ever rendered. This component is a
+// client component because Turbopack groups dynamic imports made from a
+// server component into a single chunk; from client code each import gets
+// its own chunk, which is the point of the split.
+// The widget itself loads as a separate chunk right after hydration; this
+// placeholder holds its space so the page does not jump when it arrives.
+const loading = () => <div className="demo-loading" aria-hidden="true" />;
+const AirportPlayground = dynamic(() => import("./AirportPlayground"), { loading });
+const SearchPlayground = dynamic(() => import("./SearchPlayground"), { loading });
+const NewTabSimulator = dynamic(() => import("./NewTabSimulator"), { loading });
+const FaceMock = dynamic(() => import("./FaceMock"), { loading });
+const PrologPlayground = dynamic(() => import("./PrologPlayground"), { loading });
+const FruitShopPlayground = dynamic(() => import("./FruitShopPlayground"), { loading });
 
 export default function Demo({ demo }: { demo: NonNullable<Project["demo"]> }) {
   return (

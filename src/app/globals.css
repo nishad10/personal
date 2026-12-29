@@ -651,6 +651,7 @@ dl { margin: 0; }
 
 /* ---------- Playgrounds ---------- */
 .demo { padding: 24px; background: var(--panel); }
+.demo-loading { min-height: 260px; }
 .demo-head { margin-bottom: 20px; max-width: 74ch; }
 .demo-head h2 { font-size: 1.35rem; margin: 12px 0 8px; }
 .demo-head p { color: var(--muted); font-size: 0.95rem; }
