@@ -1,6 +1,30 @@
 import type { Metadata, Viewport } from "next";
+import localFont from "next/font/local";
 import { GeistSans } from "geist/font/sans";
-import { GeistMono } from "geist/font/mono";
+
+// Geist Mono is only used for tiny labels, so it must not compete with the
+// hero for preload bandwidth on every page. The geist package's font object
+// always preloads, so the same variable woff2 is self-hosted here with
+// preload off and font-display: swap (the CSS variable name is unchanged).
+const GeistMono = localFont({
+  src: "./fonts/GeistMono-Variable.woff2",
+  variable: "--font-geist-mono",
+  preload: false,
+  display: "swap",
+  adjustFontFallback: false,
+  fallback: [
+    "ui-monospace",
+    "SFMono-Regular",
+    "Roboto Mono",
+    "Menlo",
+    "Monaco",
+    "Liberation Mono",
+    "DejaVu Sans Mono",
+    "Courier New",
+    "monospace",
+  ],
+  weight: "100 900",
+});
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import Starfield from "@/components/Starfield";
