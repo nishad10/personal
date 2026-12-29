@@ -61,7 +61,7 @@ export const metadata: Metadata = {
   },
 };
 
-export const viewport: Viewport = { themeColor: "#000000", colorScheme: "dark" };
+export const viewport: Viewport = { themeColor: "#050403", colorScheme: "dark" };
 
 // Structured data for search engines: who this is and what the site is.
 // Built from content/site.ts so it cannot drift from the visible copy.
@@ -89,14 +89,15 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en" className={`${GeistSans.variable} ${GeistMono.variable}`} suppressHydrationWarning>
       <body>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-        {/* Before first paint: pick the theme (a saved choice wins, else the
-            system preference — light lands on horizon, dark on singularity)
+        {/* Before first paint: pick the theme (a saved choice wins, else
+            horizon for everyone — the system preference no longer picks
+            the default; singularity is opt-in via the nav toggle)
             and mark JS as available so reveal animations only hide content
             when they can also show it. */}
         <script
           dangerouslySetInnerHTML={{
             __html:
-              "(function(){var t=null;try{t=localStorage.getItem('theme');}catch(e){}if(t!=='horizon'&&t!=='singularity'){t=window.matchMedia('(prefers-color-scheme: light)').matches?'horizon':'singularity';}document.documentElement.setAttribute('data-theme',t);document.documentElement.classList.add('js');})();",
+              "(function(){var t=null;try{t=localStorage.getItem('theme');}catch(e){}if(t!=='horizon'&&t!=='singularity'){t='horizon';}document.documentElement.setAttribute('data-theme',t);document.documentElement.classList.add('js');})();",
           }}
         />
         <a className="skip" href="#main">Skip to content</a>

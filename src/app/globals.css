@@ -1,48 +1,20 @@
 /* ---------- Themes ----------
-   Two modes behind one switch. "horizon" (Event Horizon) is the warm amber
-   mode a LIGHT system preference lands on; "singularity" is the near-black
-   mode a DARK preference lands on. An inline script in layout.tsx sets
-   data-theme on <html> before first paint (localStorage choice first, else
-   the system preference); the nav toggle flips it. --teal is the primary
-   accent and --indigo the secondary in both themes (historical names) —
-   every component is written against the variables, so the whole site
-   re-skins from this block plus the per-theme overrides further down. */
+   Two modes behind one switch. "horizon" (Event Horizon), the warm amber
+   mode, is the default for every visitor regardless of system preference;
+   "singularity" is the near-black mode, opt-in via the nav toggle. An
+   inline script in layout.tsx sets data-theme on <html> before first
+   paint (localStorage choice first, else horizon); the nav toggle flips
+   it. --teal is the primary accent and --indigo the secondary in both
+   themes (historical names) — every component is written against the
+   variables, so the whole site re-skins from this block plus the
+   per-theme overrides further down. */
 :root {
   --radius: 18px;
   --radius-sm: 12px;
-  --wrap: 920px;
+  --wrap: 1120px;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   color-scheme: dark;
-  /* Singularity is the default skin (dark-first site; also the no-JS,
-     no-preference fallback). */
-  --bg: #000000;
-  --surface: #050506;
-  --surface-2: #0b0b0d;
-  --line: rgba(255, 255, 255, 0.1);
-  --line-strong: rgba(255, 255, 255, 0.22);
-  --text: #f4f4f6;
-  --muted: #8e8e96;
-  --faint: #7a7a83;
-  --teal: #e8e8ee;
-  --indigo: #8e8e96;
-  --hot: #ffffff;
-  /* Soft, desaturated warning/error hues — Singularity stays near-monochrome. */
-  --warn: #d9b98c;
-  --error: #d3a3a3;
-  --grad: linear-gradient(120deg, #ffffff, #b9b9c2);
-  --panel: rgba(255, 255, 255, 0.014);
-  --panel-flat: rgba(10, 10, 12, 0.92);
-  --panel-solid: #050506;
-  --deep: #000000;
-  --inset: rgba(255, 255, 255, 0.03);
-  --inset-strong: rgba(0, 0, 0, 0.78);
-  --nav-bg: rgba(0, 0, 0, 0.78);
-  --prose: #c7c7cd;
-  --on-accent: #0a0a0c;
-}
-
-[data-theme="horizon"] {
-  --wrap: 1120px;
+  /* Horizon is the default skin (also the no-JS fallback). */
   --bg: #050403;
   --surface: #0d0906;
   --surface-2: #17100a;
@@ -69,35 +41,35 @@
   --on-accent: #180b00;
 }
 
-/* No-JS fallback: if the theme script never ran, follow the system
-   preference with plain CSS (light lands on horizon, like the script). */
-@media (prefers-color-scheme: light) {
-  :root:not([data-theme]) {
-    --wrap: 1120px;
-    --bg: #050403;
-    --surface: #0d0906;
-    --surface-2: #17100a;
-    --line: rgba(255, 176, 92, 0.16);
-    --line-strong: rgba(255, 176, 92, 0.34);
-    --text: #f5f1ea;
-    --muted: #a89e8f;
-    --faint: #8a7f6e;
-    --teal: #ffb05c;
-    --indigo: #ff7a1a;
-    --hot: #ffe3b3;
-    --warn: #ff7d9c;
-    --error: #ff5d5d;
-    --grad: linear-gradient(120deg, var(--hot), var(--teal) 45%, var(--indigo));
-    --panel: linear-gradient(180deg, rgba(255, 150, 50, 0.05), rgba(255, 255, 255, 0.012)), rgba(10, 7, 5, 0.92);
-    --panel-flat: rgba(10, 7, 5, 0.9);
-    --panel-solid: #0a0705;
-    --deep: #070503;
-    --inset: rgba(5, 3, 2, 0.55);
-    --inset-strong: rgba(10, 7, 5, 0.9);
-    --nav-bg: rgba(5, 3, 2, 0.72);
-    --prose: #ded5c5;
-    --on-accent: #180b00;
-  }
+/* Singularity is opt-in: it applies only when the toggle sets
+   data-theme="singularity". (No-JS visitors get :root, i.e. horizon —
+   the default no longer follows the system preference anywhere.) */
+[data-theme="singularity"] {
+  --wrap: 920px;
+  --bg: #000000;
+  --surface: #050506;
+  --surface-2: #0b0b0d;
+  --line: rgba(255, 255, 255, 0.1);
+  --line-strong: rgba(255, 255, 255, 0.22);
+  --text: #f4f4f6;
+  --muted: #8e8e96;
+  --faint: #7a7a83;
+  --teal: #e8e8ee;
+  --indigo: #8e8e96;
+  --hot: #ffffff;
+  /* Soft, desaturated warning/error hues — Singularity stays near-monochrome. */
+  --warn: #d9b98c;
+  --error: #d3a3a3;
+  --grad: linear-gradient(120deg, #ffffff, #b9b9c2);
+  --panel: rgba(255, 255, 255, 0.014);
+  --panel-flat: rgba(10, 10, 12, 0.92);
+  --panel-solid: #050506;
+  --deep: #000000;
+  --inset: rgba(255, 255, 255, 0.03);
+  --inset-strong: rgba(0, 0, 0, 0.78);
+  --nav-bg: rgba(0, 0, 0, 0.78);
+  --prose: #c7c7cd;
+  --on-accent: #0a0a0c;
 }
 
 * { box-sizing: border-box; }
