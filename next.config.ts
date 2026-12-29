@@ -17,6 +17,30 @@ const nextConfig: NextConfig = {
     "/api/visit/flush": ["./content/blog/**/*"],
     "/api/stats": ["./content/blog/**/*"],
   },
+  // Deliberately no script-src CSP here: the inline theme-init script and
+  // the tau-prolog playground (eval) make a strict policy a separate,
+  // careful project. These headers are the safe subset — MIME-sniff,
+  // referrer and clickjacking hardening (HSTS is Vercel's edge default).
+  async headers() {
+    return [
+      {
+        source: "/:path*",
+        headers: [
+          { key: "X-Content-Type-Options", value: "nosniff" },
+          { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+          { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(), payment=()" },
+          { key: "X-Frame-Options", value: "DENY" },
+        ],
+      },
+      {
+        // Playground data chunks: unfingerprinted file names, changed only
+        // on redeploy — an hour of freshness plus a day of
+        // stale-while-revalidate keeps repeat playground sessions local.
+        source: "/data/:path*",
+        headers: [{ key: "Cache-Control", value: "public, max-age=3600, stale-while-revalidate=86400" }],
+      },
+    ];
+  },
   turbopack: {
     resolveAlias: {
       // Tau Prolog's core references these only on Node.js code paths (file
