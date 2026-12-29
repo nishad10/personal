@@ -3,6 +3,11 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
+  images: {
+    // The home hero falls back to the GitHub avatar when public/profile.jpg
+    // is absent (see src/lib/assets.ts); next/image needs the host allowed.
+    remotePatterns: [{ protocol: "https", hostname: "avatars.githubusercontent.com" }],
+  },
   turbopack: {
     resolveAlias: {
       // Tau Prolog's core references these only on Node.js code paths (file

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import Image from "next/image";
 import { notFound } from "next/navigation";
 import ProjectArt from "@/components/ProjectArt";
 import Demo from "@/components/playgrounds/Demo";
@@ -52,8 +53,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
           </div>
           <div className="pd-art card" aria-hidden="true">
             {p.image ? (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img src={p.image} alt="" />
+              <Image src={p.image} alt="" width={1600} height={1000} sizes="(max-width: 860px) 420px, 380px" />
             ) : (
               <ProjectArt kind={p.art} />
             )}

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import Reveal from "@/components/Reveal";
 import ProjectCard from "@/components/ProjectCard";
 import BlackHole from "@/components/BlackHole";
@@ -32,8 +33,7 @@ export default function Home() {
             <span className="hp-star" aria-hidden="true" />
             <span className="hp-arc" aria-hidden="true" />
             <span className="hp-arc2" aria-hidden="true" />
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={photo} alt={`Portrait of ${site.name}`} width={460} height={460} />
+            <Image src={photo} alt={`Portrait of ${site.name}`} width={460} height={460} sizes="240px" priority />
             <span className="hp-label" aria-hidden="true" />
           </Reveal>
           <Reveal><span className="eyebrow">{site.role} at {site.company}</span></Reveal>

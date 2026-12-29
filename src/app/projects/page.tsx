@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import Image from "next/image";
 import Reveal from "@/components/Reveal";
 import ProjectArt from "@/components/ProjectArt";
 import { ArrowRight, ArrowUpRight } from "@/components/Icons";
@@ -30,8 +31,7 @@ export default function ProjectsPage() {
               <article className="card prow" id={p.slug}>
                 <Link className="prow-art" href={`/projects/${p.slug}`} tabIndex={-1} aria-hidden="true">
                   {p.image ? (
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img src={p.image} alt="" loading="lazy" />
+                    <Image src={p.image} alt="" width={1600} height={1000} sizes="(max-width: 860px) 110px, 220px" />
                   ) : (
                     <ProjectArt kind={p.art} />
                   )}

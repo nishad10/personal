@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import type { Project } from "@content/projects";
 import { ArrowRight, ArrowUpRight } from "./Icons";
 import ProjectArt from "./ProjectArt";
@@ -13,8 +14,7 @@ export default function ProjectCard({ project }: { project: Project }) {
           <div className="status"><span className="chip accent">{p.status}</span></div>
         ) : null}
         {p.image ? (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img src={p.image} alt={`${p.name} screenshot`} loading="lazy" />
+          <Image src={p.image} alt={`${p.name} screenshot`} width={1600} height={1000} sizes="(max-width: 680px) 100vw, 400px" />
         ) : (
           <ProjectArt kind={p.art} />
         )}
