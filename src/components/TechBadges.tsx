@@ -1,6 +1,34 @@
-import * as icons from "simple-icons";
-import type { SimpleIcon } from "simple-icons";
+import {
+  siJavascript, siTypescript, siPython, siCplusplus, siGnubash, siHtml5, siCss,
+  siReact, siRedux, siNextdotjs, siReactrouter, siMui, siWebpack, siBabel, siGooglechrome,
+  siNodedotjs, siExpress, siMongodb, siFirebase, siDiscord, siTelegram, siSpotify,
+  siOpencv, siNumpy, siDocker, siGit, siGithub, siNpm, siYarn, siEslint, siVercel, siNetlify,
+  siProxmox, siLinux, siOpenzfs, siHomeassistant, siGrafana, siInfluxdb, siTailscale,
+  siPihole, siRaspberrypi, siPlex, siImmich, siNvidia,
+  type SimpleIcon,
+} from "simple-icons";
 import type { TechGroup } from "@content/tech";
+
+/**
+ * The icons actually used by content/tech.ts, imported by name. The old
+ * namespace import (`import * as icons`) pulled the whole ~3,300-icon,
+ * 26 MB package into the module graph and defeated tree-shaking — harmless
+ * while this stays a server component, a multi-MB footgun the day it is
+ * imported into a client component. Add new slugs here as content grows.
+ */
+const ICONS: Record<string, SimpleIcon> = {
+  javascript: siJavascript, typescript: siTypescript, python: siPython, cplusplus: siCplusplus,
+  gnubash: siGnubash, html5: siHtml5, css: siCss,
+  react: siReact, redux: siRedux, nextdotjs: siNextdotjs, reactrouter: siReactrouter,
+  mui: siMui, webpack: siWebpack, babel: siBabel, googlechrome: siGooglechrome,
+  nodedotjs: siNodedotjs, express: siExpress, mongodb: siMongodb, firebase: siFirebase,
+  discord: siDiscord, telegram: siTelegram, spotify: siSpotify,
+  opencv: siOpencv, numpy: siNumpy, docker: siDocker, git: siGit, github: siGithub,
+  npm: siNpm, yarn: siYarn, eslint: siEslint, vercel: siVercel, netlify: siNetlify,
+  proxmox: siProxmox, linux: siLinux, openzfs: siOpenzfs, homeassistant: siHomeassistant,
+  grafana: siGrafana, influxdb: siInfluxdb, tailscale: siTailscale, pihole: siPihole,
+  raspberrypi: siRaspberrypi, plex: siPlex, immich: siImmich, nvidia: siNvidia,
+};
 
 /** Brand colours that are too dark to read on the site background are swapped for a light grey. */
 function readable(hex: string): string {
@@ -12,9 +40,7 @@ function readable(hex: string): string {
 }
 
 function lookup(slug?: string): SimpleIcon | undefined {
-  if (!slug) return undefined;
-  const key = `si${slug.charAt(0).toUpperCase()}${slug.slice(1)}`;
-  return (icons as unknown as Record<string, SimpleIcon>)[key];
+  return slug ? ICONS[slug] : undefined;
 }
 
 function monogram(name: string): string {
