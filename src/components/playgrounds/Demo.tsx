@@ -1,10 +1,15 @@
+import dynamic from "next/dynamic";
 import type { Project } from "@content/projects";
-import AirportPlayground from "./AirportPlayground";
-import SearchPlayground from "./SearchPlayground";
-import NewTabSimulator from "./NewTabSimulator";
-import FaceMock from "./FaceMock";
-import PrologPlayground from "./PrologPlayground";
-import FruitShopPlayground from "./FruitShopPlayground";
+
+// Each playground is its own chunk, loaded only on the project pages that
+// actually have that demo — previously all six shipped in the first load of
+// every project page and exactly one was ever rendered.
+const AirportPlayground = dynamic(() => import("./AirportPlayground"));
+const SearchPlayground = dynamic(() => import("./SearchPlayground"));
+const NewTabSimulator = dynamic(() => import("./NewTabSimulator"));
+const FaceMock = dynamic(() => import("./FaceMock"));
+const PrologPlayground = dynamic(() => import("./PrologPlayground"));
+const FruitShopPlayground = dynamic(() => import("./FruitShopPlayground"));
 
 export default function Demo({ demo }: { demo: NonNullable<Project["demo"]> }) {
   return (
