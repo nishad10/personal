@@ -18,8 +18,7 @@
  */
 import { createHash, randomBytes } from "node:crypto";
 import { getCache } from "@vercel/functions";
-import { projects } from "@content/projects";
-import { getPosts } from "@/lib/blog";
+import { knownPaths } from "@/lib/routes";
 import { readText, storeKind, writeText } from "@/lib/visit-store";
 
 // ---------- Types ----------
@@ -112,19 +111,15 @@ export function deviceClass(userAgent: string): Visit["d"] {
   return "desktop";
 }
 
-let knownPaths: Set<string> | null = null;
+let knownPathSet: Set<string> | null = null;
 /** Only real pages are logged; anything else is grouped as "(other)". */
 export function normalisePath(input: unknown): string | null {
   if (typeof input !== "string" || !input.startsWith("/") || input.length > 200) return null;
   let p = input.split(/[?#]/)[0];
   if (p.length > 1 && p.endsWith("/")) p = p.slice(0, -1);
   if (p.startsWith("/stats") || p.startsWith("/api")) return null;
-  if (!knownPaths) {
-    knownPaths = new Set(["/", "/projects", "/experience", "/homelab", "/blog", "/social"]);
-    for (const pr of projects) knownPaths.add(`/projects/${pr.slug}`);
-    for (const po of getPosts()) knownPaths.add(`/blog/${po.slug}`);
-  }
-  return knownPaths.has(p) ? p : "(other)";
+  knownPathSet ??= knownPaths();
+  return knownPathSet.has(p) ? p : "(other)";
 }
 
 export function referrerHost(input: unknown, ownHost: string): string {

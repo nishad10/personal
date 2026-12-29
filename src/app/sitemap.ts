@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { projects } from "@content/projects";
 import { getPosts } from "@/lib/blog";
+import { STATIC_TITLES } from "@/lib/routes";
 
 // Same origin as metadataBase in layout.tsx.
 const BASE = "https://nishad10.vercel.app";
@@ -11,7 +12,7 @@ const BASE = "https://nishad10.vercel.app";
  * sitemap.xml to drift out of date.
  */
 export default function sitemap(): MetadataRoute.Sitemap {
-  const entries: MetadataRoute.Sitemap = ["/", "/projects", "/experience", "/homelab", "/blog", "/social"].map((path) => ({
+  const entries: MetadataRoute.Sitemap = Object.keys(STATIC_TITLES).map((path) => ({
     url: `${BASE}${path === "/" ? "" : path}`,
   }));
   for (const p of projects) entries.push({ url: `${BASE}/projects/${p.slug}` });
