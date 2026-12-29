@@ -30,7 +30,7 @@ import Footer from "@/components/Footer";
 import Starfield from "@/components/Starfield";
 import VisitBeacon from "@/components/VisitBeacon";
 import { Analytics } from "@vercel/analytics/next";
-import { site } from "@content/site";
+import { site, activeSocials } from "@content/site";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -63,10 +63,32 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = { themeColor: "#000000", colorScheme: "dark" };
 
+// Structured data for search engines: who this is and what the site is.
+// Built from content/site.ts so it cannot drift from the visible copy.
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      name: site.name,
+      jobTitle: site.role,
+      worksFor: { "@type": "Organization", name: site.company },
+      url: "https://nishad10.vercel.app/",
+      sameAs: activeSocials.map((s) => s.url),
+    },
+    {
+      "@type": "WebSite",
+      name: site.name,
+      url: "https://nishad10.vercel.app/",
+    },
+  ],
+};
+
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={`${GeistSans.variable} ${GeistMono.variable}`} suppressHydrationWarning>
       <body>
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
         {/* Before first paint: pick the theme (a saved choice wins, else the
             system preference — light lands on horizon, dark on singularity)
             and mark JS as available so reveal animations only hide content
